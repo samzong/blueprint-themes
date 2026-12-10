@@ -88,7 +88,6 @@ def render_cards_html(entries):
             quote=True,
         )
         full_cmd = f"bp theme install {raw_url}"
-        short_cmd = f"bp theme install .../{tid}.bptheme"
         has_demo = bool(item.get("demo"))
 
         if has_demo:
@@ -109,18 +108,18 @@ def render_cards_html(entries):
             <div class="card-head">
               <div class="card-title-group">
                 <h2>{title}</h2>
+                <span class="ver-label">v{version}</span>
                 <span class="cat-badge" data-i18n-cat="{cat_slug}">{cat_label}</span>
                 <span class="mode-badge" data-i18n-mode="{mode}">{mode_label}</span>
               </div>
-              <span class="ver-label">v{version}</span>
+              {preview_btn}
             </div>
             <p class="card-summary" data-theme-summary="{tid}">{summary}</p>
             <div class="card-actions">
               <div class="cmd-bar">
-                <code class="cmd-text" data-cmd-display title="{full_cmd}">{short_cmd}</code>
+                <code class="cmd-text" data-cmd-display title="{full_cmd}">{full_cmd}</code>
                 <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for {title}" title="Copy install command">{COPY_ICON_SVG}</button>
               </div>
-              {preview_btn}
             </div>
           </div>
         </article>'''

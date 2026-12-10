@@ -181,6 +181,7 @@
     const fullCmd = buildFullCommand(card);
     const display = card.querySelector("[data-cmd-display]");
     if (display) {
+      display.textContent = fullCmd;
       display.setAttribute("title", fullCmd);
       display.setAttribute("data-full-cmd", fullCmd);
     }
