@@ -168,10 +168,23 @@ def prune_children(parent: Path, keep_names: set):
             entry.unlink()
 
 
+def safe_copy_file(src, dst, *, follow_symlinks=True):
+    if os.path.islink(src):
+        raise RuntimeError(f"refusing to copy symbolic link: {src}")
+    return shutil.copy2(src, dst, follow_symlinks=False)
+
+
 def sync_demo_artifact(tid: str, demo_src: Path, demo_dst: Path, blueprint_bin: str, env: dict):
+    if demo_src.is_symlink():
+        raise RuntimeError(f"refusing to sync symlinked demo directory: {demo_src}")
+    for dirpath, dirnames, filenames in os.walk(demo_src, topdown=True, followlinks=False):
+        for name in dirnames + filenames:
+            candidate = os.path.join(dirpath, name)
+            if os.path.islink(candidate):
+                raise RuntimeError(f"refusing to sync symbolic link inside demo: {candidate}")
     if demo_dst.exists():
         shutil.rmtree(demo_dst)
-    shutil.copytree(demo_src, demo_dst)
+    shutil.copytree(demo_src, demo_dst, symlinks=False, copy_function=safe_copy_file)
     run_cmd([blueprint_bin, "init", str(demo_dst), "--theme", tid], env=env)
 
 

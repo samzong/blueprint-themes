@@ -465,6 +465,11 @@
             dlLink.setAttribute("download", card.dataset.themeId + ".bptheme");
           }
           setViewport("desktop");
+          if (url.startsWith("https://")) {
+            modalFrame.setAttribute("sandbox", "allow-scripts allow-forms allow-popups");
+          } else {
+            modalFrame.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-popups allow-downloads");
+          }
           modalFrame.setAttribute("src", url);
           modal.showModal();
           if (closeBtn) closeBtn.focus();
@@ -491,6 +496,7 @@
     });
 
     modal.addEventListener("close", function () {
+      modalFrame.setAttribute("sandbox", "allow-scripts allow-forms");
       modalFrame.setAttribute("src", "about:blank");
       if (lastTrigger && typeof lastTrigger.focus === "function") {
         lastTrigger.focus();

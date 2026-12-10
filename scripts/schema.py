@@ -1,4 +1,5 @@
 import json
+import os
 import re
 from pathlib import Path
 
@@ -23,22 +24,56 @@ MAX_WEBP_BYTES = 300 * 1024
 THEME_ORDER = ["stage", "briefing", "workbench", "pitch"]
 
 
-def validate_demo_dir(tid: str, demo_dir: Path):
+def validate_demo_dir(tid: str, demo_dir: Path, root_real: Path):
     errors = []
-    if not (demo_dir / "index.html").is_file():
-        errors.append(f"themes/{tid}/demo/: missing index.html")
-    for path in sorted(demo_dir.rglob("*")):
-        rel = path.relative_to(demo_dir)
-        parts = rel.parts
-        if any(part.startswith(".") for part in parts):
-            errors.append(f"themes/{tid}/demo/{rel.as_posix()}: hidden entries are not allowed")
-            continue
-        if len(parts) >= 2 and parts[0] == "assets" and parts[1] == "theme":
-            errors.append(
-                f"themes/{tid}/demo/{rel.as_posix()}: do not commit unpacked assets/theme/ (scripts/build.py exports it from {tid}.bptheme)"
-            )
-            continue
-        if path.is_file():
+    if demo_dir.is_symlink():
+        return [f"themes/{tid}/demo/: symbolic links are not allowed"]
+    if not demo_dir.resolve().is_relative_to(root_real):
+        return [f"themes/{tid}/demo/: path escapes themes/"]
+    index_path = demo_dir / "index.html"
+    if index_path.is_symlink() or not index_path.is_file():
+        errors.append(f"themes/{tid}/demo/: missing regular index.html")
+    for dirpath, dirnames, filenames in os.walk(demo_dir, topdown=True, followlinks=False):
+        current = Path(dirpath)
+        kept_dirs = []
+        for dname in sorted(dirnames):
+            dpath = current / dname
+            rel = dpath.relative_to(demo_dir)
+            parts = rel.parts
+            if dpath.is_symlink():
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: symbolic links are not allowed")
+                continue
+            if not dpath.resolve().is_relative_to(root_real):
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: path escapes themes/")
+                continue
+            if any(part.startswith(".") for part in parts):
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: hidden entries are not allowed")
+                continue
+            if len(parts) >= 2 and parts[0] == "assets" and parts[1] == "theme":
+                errors.append(
+                    f"themes/{tid}/demo/{rel.as_posix()}: do not commit unpacked assets/theme/ (scripts/build.py exports it from {tid}.bptheme)"
+                )
+                continue
+            kept_dirs.append(dname)
+        dirnames[:] = kept_dirs
+        for fname in sorted(filenames):
+            fpath = current / fname
+            rel = fpath.relative_to(demo_dir)
+            parts = rel.parts
+            if fpath.is_symlink():
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: symbolic links are not allowed")
+                continue
+            if not fpath.resolve().is_relative_to(root_real):
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: path escapes themes/")
+                continue
+            if any(part.startswith(".") for part in parts):
+                errors.append(f"themes/{tid}/demo/{rel.as_posix()}: hidden entries are not allowed")
+                continue
+            if len(parts) >= 2 and parts[0] == "assets" and parts[1] == "theme":
+                errors.append(
+                    f"themes/{tid}/demo/{rel.as_posix()}: do not commit unpacked assets/theme/ (scripts/build.py exports it from {tid}.bptheme)"
+                )
+                continue
             if len(parts) == 1 and parts[0] in {"index.html", "llms.txt"}:
                 continue
             if len(parts) >= 2 and parts[0] == "assets":
@@ -49,11 +84,20 @@ def validate_demo_dir(tid: str, demo_dir: Path):
 
 def validate_themes_dir(themes_dir: Path):
     errors = []
+    if themes_dir.is_symlink():
+        return [], {}, [f"themes directory must not be a symbolic link: {themes_dir}"]
     if not themes_dir.is_dir():
         return [], {}, [f"missing themes directory: {themes_dir}"]
+    root_real = themes_dir.resolve()
     found = []
     locale_files = {}
     for entry in sorted(themes_dir.iterdir()):
+        if entry.is_symlink():
+            errors.append(f"symbolic link not allowed in themes/: {entry.name}")
+            continue
+        if not entry.resolve().is_relative_to(root_real):
+            errors.append(f"path escapes themes/: {entry.name}")
+            continue
         if entry.name.startswith("."):
             errors.append(f"hidden entry not allowed in themes/: {entry.name}")
             continue
@@ -70,12 +114,18 @@ def validate_themes_dir(themes_dir: Path):
         seen_files = set()
 
         for child in sorted(entry.iterdir()):
+            if child.is_symlink():
+                errors.append(f"symbolic link not allowed in themes/{tid}/: {child.name}")
+                continue
+            if not child.resolve().is_relative_to(root_real):
+                errors.append(f"path escapes themes/{tid}/: {child.name}")
+                continue
             if child.name.startswith("."):
                 errors.append(f"hidden entry not allowed in themes/{tid}/: {child.name}")
                 continue
             if child.is_dir():
                 if child.name == "demo":
-                    errors.extend(validate_demo_dir(tid, child))
+                    errors.extend(validate_demo_dir(tid, child, root_real))
                     continue
                 errors.append(f"unsupported subdirectory in themes/{tid}/: {child.name}/")
                 continue
