@@ -1,0 +1,68 @@
+.cover-meta-line {
+  margin-top: 28px;
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 20px;
+  color: #a9b8d9;
+  letter-spacing: 0.02em;
+}
+
+.stage-card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  padding: 28px;
+  border-radius: 22px;
+  background: #12182d;
+  border: 1.5px solid #2b385c;
+}
+
+.stage-stack-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.stage-stack-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: 16px;
+  background: #171f38;
+  border: 1.5px solid #303f68;
+  text-align: left;
+}
+
+.stage-stack-box.is-primary {
+  background: #1d4ed8;
+  border-color: #60a5fa;
+}
+
+.stage-stack-kicker {
+  font-family: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #8fb4ff;
+}
+
+.stage-stack-box.is-primary .stage-stack-kicker {
+  color: #dbeafe;
+}
+
+.stage-stack-box strong {
+  font-size: 26px;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.stage-stack-box span:last-child {
+  font-size: 19px;
+  line-height: 1.4;
+  color: #cbd5e8;
+}
+
+.stage-stack-box.is-primary span:last-child {
+  color: #eff6ff;
+}

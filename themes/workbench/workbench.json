@@ -1,0 +1,8 @@
+{
+  "id": "workbench",
+  "title": "Workbench",
+  "category": "dashboards",
+  "summary": "Light and dark multi-tab engineering console with simulators and review sheets.",
+  "author": "samzong",
+  "demo": "./demos/workbench/"
+}

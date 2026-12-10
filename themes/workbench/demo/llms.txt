@@ -1,0 +1,49 @@
+# Workbench Theme Demo — Blueprint
+
+# Blueprint Workbench · v0.3.2
+
+High-density multi-tab console with light, dark, and system appearance, keyboard tab switching (1–3), and live review state.
+
+Light Dark System
+
+All views
+
+1 Overview 2 Capacity Simulator 3 Keep / Drop Review
+
+4 Flagship Themes 10 MiB Archive Cap
+
+## Theme Verification Telemetry
+
+Every packaged theme passes static, contrast, and rendered checks before publication.
+
+Flagship Kits 4
+
+Rendered Gate 100%
+
+Archive Cap 10 MiB
+
+Host Scripts 0
+
+### Archive Budget Utilization
+
+Stage Briefing Workbench Pitch
+
+stage.bptheme · 71.9 KB
+
+briefing.bptheme · 24.2 KB
+
+pitch.bptheme · 14.8 KB
+
+workbench.bptheme · 14.5 KB
+
+VERIFIED CONTRACT
+
+### workbench · v0.3.2
+
+Appearance Modes light · dark · system
+
+Archive Digest ffe36f0e5791...102a
+
+Rendered Invariants body 12.5-15px · .stage-window
+
+Contrast Minimum 4.5:1 text · 3.0:1 chart marks

@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Briefing Theme Demo — Blueprint</title>
+  <link rel="alternate" type="text/markdown" title="LLMs Summary" href="./llms.txt">
+  <style>@layer runtime, theme;</style>
+  <link rel="stylesheet" href="./assets/theme/theme.css">
+  <link rel="stylesheet" href="./assets/custom.css">
+  <script src="./assets/theme/theme.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="chapter cover" id="cover" data-rail-title="Cover">
+      <div class="cover-motif" aria-hidden="true">
+        <div class="pipeline-ghost">
+          <span class="seg"></span>
+          <span class="seg"></span>
+          <span class="seg"></span>
+          <span class="seg"></span>
+        </div>
+      </div>
+      <div class="chapter-inner">
+        <div class="cover-brand">
+          <span class="cover-brand-name">BLUEPRINT BRIEFING</span>
+          <span class="cover-brand-sep" aria-hidden="true">/</span>
+          <span class="eyebrow">THEME SPECIMEN · v0.5.0</span>
+        </div>
+        <h1>Operating Boundaries for Portable Design Systems</h1>
+        <p class="lede">Multi-chapter strategy alignment with <span class="lede-focus">cobalt covers</span>, structured analytical grids, interactive SVG diagrams, and deep-ink thesis spotlights.</p>
+        <div class="cover-meta">
+          <span>4 Chapters</span>
+          <span>Keyboard Paging + Rail</span>
+          <span>Interactive SVG Export</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="pillars" data-rail-title="Architecture">
+      <div class="chapter-inner">
+        <span class="eyebrow">01 · System Boundaries</span>
+        <h2>Separate authoring, packaging, and delivery</h2>
+        <p class="lede">Each layer owns one contract. Visual updates travel through versioned <code>.bptheme</code> archives without editing authored HTML.</p>
+        <div class="compare-grid cols-3">
+          <article class="brief-card">
+            <span class="role-tag role-accent">Source</span>
+            <h3>Theme Kit</h3>
+            <p>Holds <code>THEME.md</code> guidance, <code>theme.json</code> palette tokens, and portable CSS/JS under <code>assets/</code>.</p>
+          </article>
+          <article class="brief-card">
+            <span class="role-tag role-a">Distribution</span>
+            <h3>Deterministic Archive</h3>
+            <p>Packs sorted entries with fixed timestamps into a <code>.bptheme</code> Zip verified by SHA-256 before staging.</p>
+          </article>
+          <article class="brief-card">
+            <span class="role-tag role-b">Artifact</span>
+            <h3>Sacred HTML</h3>
+            <p>Consumes synced browser assets under <code>assets/theme/</code> while keeping project overrides in unlayered <code>custom.css</code>.</p>
+          </article>
+        </div>
+
+        <div class="diagram-shell" data-diagram-name="theme-delivery-flow">
+          <div class="diagram-scroll" tabindex="0" aria-label="Theme delivery architecture diagram">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 220" width="920" height="220" role="img" aria-labelledby="diag-title diag-desc">
+              <title id="diag-title">Theme Delivery Flow</title>
+              <desc id="diag-desc">Authoring source flows through theme pack to static hosting and blueprint theme install into local scoped stores.</desc>
+              <rect x="0" y="0" width="920" height="220" rx="12" fill="#f5f6fa"/>
+              <g data-bp-node="source">
+                <rect x="28" y="64" width="180" height="92" rx="10" fill="#ffffff" stroke="#0033ff" stroke-width="2"/>
+                <text x="118" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Theme Kit Source</text>
+                <text x="118" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#4a4a57">themes/&lt;id&gt;/</text>
+              </g>
+              <g data-bp-edge="pack">
+                <line x1="208" y1="110" x2="262" y2="110" stroke="#0033ff" stroke-width="2"/>
+                <polygon points="262,104 274,110 262,116" fill="#0033ff"/>
+              </g>
+              <g data-bp-node="archive">
+                <rect x="274" y="64" width="180" height="92" rx="10" fill="#ffffff" stroke="#0a7a4e" stroke-width="2"/>
+                <text x="364" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Static .bptheme</text>
+                <text x="364" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#4a4a57">HTTPS + SHA-256</text>
+              </g>
+              <g data-bp-edge="install">
+                <line x1="454" y1="110" x2="508" y2="110" stroke="#0a7a4e" stroke-width="2"/>
+                <polygon points="508,104 520,110 508,116" fill="#0a7a4e"/>
+              </g>
+              <g data-bp-node="store">
+                <rect x="520" y="64" width="180" height="92" rx="10" fill="#ffffff" stroke="#6b4aa8" stroke-width="2"/>
+                <text x="610" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#0a0a0f">Scoped Library</text>
+                <text x="610" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#4a4a57">project &gt; user</text>
+              </g>
+              <g data-bp-edge="sync">
+                <line x1="700" y1="110" x2="742" y2="110" stroke="#6b4aa8" stroke-width="2"/>
+                <polygon points="742,104 754,110 742,116" fill="#6b4aa8"/>
+              </g>
+              <g data-bp-node="artifact">
+                <rect x="754" y="64" width="138" height="92" rx="10" fill="#0033ff"/>
+                <text x="823" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="700" fill="#ffffff">HTML Artifact</text>
+                <text x="823" y="126" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="12" fill="#d6deff">theme sync</text>
+              </g>
+            </svg>
+          </div>
+          <p class="diagram-caption">Hover or focus the diagram to reveal Copy for AI, Download SVG, and 2x PNG export actions.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="ownership" data-rail-title="Ownership">
+      <div class="chapter-inner">
+        <span class="eyebrow">02 · Responsibility Matrix</span>
+        <h2>Clear ownership prevents asset drift</h2>
+        <div class="matrix-wrap" tabindex="0">
+          <table class="ownership-matrix">
+            <thead>
+              <tr>
+                <th>Surface</th>
+                <th>Theme Author</th>
+                <th>Blueprint CLI</th>
+                <th>Artifact Owner</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Palette contrast &amp; invariants</td>
+                <td><span class="badge-own role-accent">Owns</span></td>
+                <td><span class="badge-part role-a">Verifies</span></td>
+                <td><span class="badge-none">Consumes</span></td>
+              </tr>
+              <tr>
+                <td>Archive validation &amp; atomic staging</td>
+                <td><span class="badge-none">Follows</span></td>
+                <td><span class="badge-own role-a">Owns</span></td>
+                <td><span class="badge-none">Triggers</span></td>
+              </tr>
+              <tr>
+                <td>HTML copy &amp; custom overrides</td>
+                <td><span class="badge-none">Never edits</span></td>
+                <td><span class="badge-none">Preserves</span></td>
+                <td><span class="badge-own role-b">Owns</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter spotlight" id="thesis" data-rail-title="Thesis">
+      <div class="chapter-inner">
+        <span class="eyebrow">03 · Core Thesis</span>
+        <h2>Portability beats centralized lock-in</h2>
+        <p class="lede">Any static HTTP server can distribute a signed, verifiable Theme Kit when <span class="lede-focus">the archive carries the contract</span>.</p>
+        <div class="spotlight-flow">
+          <div class="spotlight-node">
+            <span class="k">Step 01</span>
+            <span class="v">Pack deterministic .bptheme</span>
+          </div>
+          <span class="spotlight-arrow" aria-hidden="true">-&gt;</span>
+          <div class="spotlight-node">
+            <span class="k">Step 02</span>
+            <span class="v">Host on any HTTPS origin</span>
+          </div>
+          <span class="spotlight-arrow" aria-hidden="true">-&gt;</span>
+          <div class="spotlight-node">
+            <span class="k">Step 03</span>
+            <span class="v">Install &amp; sync safely</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
