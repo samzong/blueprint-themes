@@ -35,46 +35,36 @@ jobs:
           mkdir -p /tmp/bin
           CGO_ENABLED=0 go -C /tmp/blueprint build -trimpath -o /tmp/bin/blueprint ./cmd/blueprint
           /tmp/bin/blueprint --version
-      - name: Validate theme PR spec, .bptheme packages, and site build
-        run: python3 scripts/build.py --blueprint /tmp/bin/blueprint --check
-      - name: Run rendered checks on site and sample demos
-        run: |
-          set -euo pipefail
-          /tmp/bin/blueprint check site --rendered --json
-          for demo in site/demos/*; do
-            if [ -f "$demo/.blueprint.json" ]; then
-              /tmp/bin/blueprint check "$demo" --rendered --json
-            fi
-          done
-      - name: Check authored files for CJK literals
+      - name: Validate themes, build site, and run rendered checks
+        run: python3 scripts/build.py --blueprint /tmp/bin/blueprint --rendered
+      - name: Check non-localization files for CJK literals
         shell: bash
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import pathlib, re, sys
+          import pathlib, re, subprocess, sys
 
           han = re.compile(r"[\u4e00-\u9fff]")
-          targets = [
-              pathlib.Path("README.md"),
-              pathlib.Path("CONTRIBUTING.md"),
-              pathlib.Path("AGENTS.md"),
-              pathlib.Path("scripts/build.py"),
-              pathlib.Path("scripts/site_template.html"),
-              pathlib.Path("site/index.html"),
-              pathlib.Path("site/index.json"),
-              pathlib.Path("site/llms.txt"),
-              pathlib.Path("site/assets/custom.css"),
-              pathlib.Path("site/assets/showcase.js"),
-          ]
-          targets.extend(sorted(pathlib.Path("themes").glob("*.json")))
-          targets.extend(sorted(pathlib.Path("site/demos").glob("*/index.html")))
+          binary_exts = {".bptheme", ".webp", ".png", ".gif", ".ico", ".jpg", ".jpeg", ".woff2"}
+
+          def is_locale_path(path: pathlib.Path) -> bool:
+              parts = set(path.parts)
+              return "locales" in parts or "i18n" in parts or ".zh-CN." in path.name
+
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          targets = [pathlib.Path(p) for p in tracked]
+          for gen in ("site/index.html", "site/index.json", "site/llms.txt"):
+              p = pathlib.Path(gen)
+              if p.exists():
+                  targets.append(p)
+
           failed = False
           for path in targets:
-              if not path.exists():
+              if not path.is_file() or path.suffix.lower() in binary_exts or is_locale_path(path):
                   continue
               text = path.read_text(encoding="utf-8")
               if han.search(text):
-                  print(f"CJK literal found in {path}", file=sys.stderr)
+                  print(f"CJK literal found outside localization paths: {path}", file=sys.stderr)
                   failed = True
           sys.exit(1 if failed else 0)
           PY

@@ -4,28 +4,35 @@ import hashlib
 import html
 import json
 import os
-import re
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
-REPO_SLUG = "samzong/blueprint-themes"
-RAW_BASE = f"https://raw.githubusercontent.com/{REPO_SLUG}/main/site/themes"
-ALLOWED_CATEGORIES = [
-    "Presentation",
-    "Briefing",
-    "Console",
-    "Pitch",
-    "Documentation",
-    "Editorial",
-    "Dashboard",
-    "Diagram",
-]
-ALLOWED_JSON_KEYS = {"id", "title", "category", "summary", "author", "demo", "homepage"}
-ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
-MAX_WEBP_BYTES = 300 * 1024
-THEME_ORDER = ["stage", "briefing", "workbench", "pitch"]
+from schema import (
+    ALLOWED_CATEGORIES,
+    MODE_LABELS,
+    RAW_BASE,
+    REPO_SLUG,
+    load_ui_zh_locale,
+    validate_meta_json,
+    validate_theme_zh_locale,
+    validate_themes_dir,
+    validate_webp,
+)
+
+COPY_ICON_SVG = (
+    '<svg class="icon-copy" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" '
+    'stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/>'
+    '<path d="M10.5 5.5V3.5A1.5 1.5 0 0 0 9 2H3.5A1.5 1.5 0 0 0 2 3.5V9a1.5 1.5 0 0 0 1.5 1.5h2"/>'
+    '</svg>'
+    '<svg class="icon-check" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" '
+    'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M3.2 8.4 6.4 11.6 12.8 4.8"/>'
+    '</svg>'
+)
 
 
 def run_cmd(cmd, env=None, cwd=None):
@@ -37,108 +44,27 @@ def run_cmd(cmd, env=None, cwd=None):
     return proc.stdout
 
 
-def validate_themes_dir(themes_dir: Path):
-    errors = []
-    if not themes_dir.is_dir():
-        return [], [f"missing themes directory: {themes_dir}"]
-    groups = {}
-    for entry in sorted(themes_dir.iterdir()):
-        if entry.name.startswith("."):
-            errors.append(f"hidden entry not allowed in themes/: {entry.name}")
-            continue
-        if entry.is_dir():
-            errors.append(f"subdirectory not allowed in themes/ (submit <id>.bptheme + <id>.json + <id>.webp): {entry.name}/")
-            continue
-        ext = entry.suffix
-        if ext not in {".bptheme", ".json", ".webp"}:
-            errors.append(f"unsupported file in themes/: {entry.name}")
-            continue
-        tid = entry.stem
-        if not ID_RE.fullmatch(tid):
-            errors.append(f"invalid theme id in filename {entry.name!r}; use lowercase kebab-case")
-            continue
-        groups.setdefault(tid, set()).add(ext)
-
-    for tid, exts in sorted(groups.items()):
-        missing = sorted({".bptheme", ".json", ".webp"} - exts)
-        if missing:
-            errors.append(f"theme {tid!r} missing required file(s): {', '.join(tid + m for m in missing)}")
-
-    ordered = [tid for tid in THEME_ORDER if tid in groups]
-    ordered.extend(sorted(tid for tid in groups if tid not in ordered))
-    return ordered, errors
-
-
-def validate_meta_json(tid: str, json_path: Path, site_dir: Path):
-    errors = []
-    try:
-        meta = json.loads(json_path.read_text(encoding="utf-8"))
-    except Exception as exc:
-        return None, [f"themes/{tid}.json: invalid JSON ({exc})"]
-    if not isinstance(meta, dict):
-        return None, [f"themes/{tid}.json: root must be a JSON object"]
-
-    unknown = sorted(set(meta.keys()) - ALLOWED_JSON_KEYS)
-    if unknown:
-        errors.append(f"themes/{tid}.json: unsupported keys {unknown}")
-
-    if meta.get("id") != tid:
-        errors.append(f"themes/{tid}.json: id {meta.get('id')!r} must equal filename {tid!r}")
-
-    title = meta.get("title")
-    if not isinstance(title, str) or not (1 <= len(title.strip()) <= 32) or "\n" in title:
-        errors.append(f"themes/{tid}.json: title must be a single line (1..32 chars)")
-
-    category = meta.get("category")
-    if category not in ALLOWED_CATEGORIES:
-        errors.append(f"themes/{tid}.json: category {category!r} must be one of {ALLOWED_CATEGORIES}")
-
-    summary = meta.get("summary")
-    if not isinstance(summary, str) or not (10 <= len(summary.strip()) <= 100) or "\n" in summary:
-        errors.append(f"themes/{tid}.json: summary must be one concise sentence (10..100 chars)")
-
-    author = meta.get("author")
-    if not isinstance(author, str) or not (1 <= len(author.strip()) <= 40) or "\n" in author:
-        errors.append(f"themes/{tid}.json: author must be a non-empty string (1..40 chars)")
-
-    demo = meta.get("demo")
-    if demo is not None:
-        if not isinstance(demo, str):
-            errors.append(f"themes/{tid}.json: demo must be a string")
-        elif demo.startswith("./demos/"):
-            rel = demo.removeprefix("./").rstrip("/")
-            if rel != f"demos/{tid}" or not (site_dir / rel / "index.html").is_file():
-                errors.append(f"themes/{tid}.json: local demo {demo!r} must point to existing site/demos/{tid}/index.html")
-        elif not demo.startswith("https://"):
-            errors.append(f"themes/{tid}.json: demo must be ./demos/{tid}/ or an https:// URL")
-
-    homepage = meta.get("homepage")
-    if homepage is not None:
-        if not isinstance(homepage, str) or not homepage.startswith("https://"):
-            errors.append(f"themes/{tid}.json: homepage must be an https:// URL")
-
-    return meta, errors
-
-
-def validate_webp(tid: str, webp_path: Path):
-    data = webp_path.read_bytes()
-    if len(data) == 0 or len(data) > MAX_WEBP_BYTES:
-        return [f"themes/{tid}.webp: size {len(data)} bytes exceeds 300 KB limit"]
-    if len(data) < 12 or data[:4] != b"RIFF" or data[8:12] != b"WEBP":
-        return [f"themes/{tid}.webp: invalid WebP header"]
-    return []
-
-
 def render_categories_html(entries):
-    cats = []
+    counts = {}
     for item in entries:
         c = item["category"]
-        if c not in cats:
-            cats.append(c)
-    lines = ['          <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">All</button>']
-    for cat in cats:
-        esc = html.escape(cat, quote=True)
-        lines.append(f'          <button type="button" class="filter-pill" data-category="{esc}" aria-pressed="false">{esc}</button>')
+        counts[c] = counts.get(c, 0) + 1
+    lines = [
+        f'          <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">'
+        f'<span class="pill-label" data-i18n="filterAll">All</span>'
+        f'<span class="pill-count">{len(entries)}</span></button>'
+    ]
+    for slug, label in ALLOWED_CATEGORIES.items():
+        count = counts.get(slug, 0)
+        if count <= 0:
+            continue
+        esc_slug = html.escape(slug, quote=True)
+        esc_label = html.escape(label)
+        lines.append(
+            f'          <button type="button" class="filter-pill" data-category="{esc_slug}" aria-pressed="false">'
+            f'<span class="pill-label" data-i18n-cat="{esc_slug}">{esc_label}</span>'
+            f'<span class="pill-count">{count}</span></button>'
+        )
     return "\n".join(lines)
 
 
@@ -147,28 +73,35 @@ def render_cards_html(entries):
     for item in entries:
         tid = html.escape(item["id"], quote=True)
         title = html.escape(item["title"])
-        category = html.escape(item["category"], quote=True)
+        cat_slug = html.escape(item["category"], quote=True)
+        cat_label = html.escape(item["categoryLabel"])
+        mode = html.escape(item["mode"], quote=True)
+        mode_label = html.escape(MODE_LABELS.get(item["mode"], "Light"))
         version = html.escape(item["version"])
         summary = html.escape(item["summary"])
         raw_url = html.escape(item["rawInstallUrl"], quote=True)
         stable_path = html.escape(item["packagePath"], quote=True)
         preview_img = html.escape(item["previewImage"], quote=True)
         demo_url = html.escape(item.get("demo") or "", quote=True)
-        search_blob = html.escape(f"{item['id']} {item['title']} {item['category']} {item['summary']} {item['author']}".lower(), quote=True)
+        search_blob = html.escape(
+            f"{item['id']} {item['title']} {item['category']} {item['categoryLabel']} {item['mode']} {mode_label} {item['summary']} {item['author']}".lower(),
+            quote=True,
+        )
         full_cmd = f"bp theme install {raw_url}"
         short_cmd = f"bp theme install .../{tid}.bptheme"
         has_demo = bool(item.get("demo"))
 
         if has_demo:
             media_open = f'<button type="button" class="card-media" data-open-demo aria-label="Open live preview for {title}">'
-            media_close = '<span class="media-pill">Live preview</span></button>'
-            preview_btn = f'<button type="button" class="preview-btn" data-open-demo>Preview</button>'
+            media_close = '<span class="media-pill" data-i18n="livePreview">Live preview</span></button>'
+            preview_btn = '<button type="button" class="preview-btn" data-open-demo><span data-i18n="previewBtn">Preview</span></button>'
         else:
             media_open = '<div class="card-media is-static">'
             media_close = '</div>'
-            preview_btn = f'<a class="preview-btn" href="{stable_path}" download="{tid}.bptheme">Download</a>'
+            preview_btn = f'<a class="preview-btn" href="{stable_path}" download="{tid}.bptheme"><span data-i18n="downloadBtn">Download</span></a>'
 
-        blocks.append(f'''        <article class="theme-card" data-theme-id="{tid}" data-category="{category}" data-search="{search_blob}" data-stable-path="{stable_path}" data-raw-stable="{raw_url}" data-demo-url="{demo_url}" data-demo-title="{title} · v{version}">
+        blocks.append(
+            f'''        <article class="theme-card" data-theme-id="{tid}" data-category="{cat_slug}" data-mode="{mode}" data-search="{search_blob}" data-stable-path="{stable_path}" data-raw-stable="{raw_url}" data-demo-url="{demo_url}" data-demo-title="{title} · v{version}">
           {media_open}
             <img src="{preview_img}" width="1280" height="800" alt="{title} theme preview" loading="lazy">
           {media_close}
@@ -176,20 +109,22 @@ def render_cards_html(entries):
             <div class="card-head">
               <div class="card-title-group">
                 <h2>{title}</h2>
-                <span class="cat-badge">{category}</span>
+                <span class="cat-badge" data-i18n-cat="{cat_slug}">{cat_label}</span>
+                <span class="mode-badge" data-i18n-mode="{mode}">{mode_label}</span>
               </div>
               <span class="ver-label">v{version}</span>
             </div>
-            <p class="card-summary">{summary}</p>
+            <p class="card-summary" data-theme-summary="{tid}">{summary}</p>
             <div class="card-actions">
               <div class="cmd-bar">
                 <code class="cmd-text" data-cmd-display title="{full_cmd}">{short_cmd}</code>
-                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for {title}">Copy</button>
+                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for {title}" title="Copy install command">{COPY_ICON_SVG}</button>
               </div>
               {preview_btn}
             </div>
           </div>
-        </article>''')
+        </article>'''
+        )
     return "\n".join(blocks)
 
 
@@ -213,28 +148,65 @@ def render_llms_txt(entries):
         "",
     ]
     for item in entries:
-        lines.append(f"- **{item['title']}** (`{item['id']}` v{item['version']}, {item['category']}): {item['summary']}")
+        lines.append(
+            f"- **{item['title']}** (`{item['id']}` v{item['version']}, {item['categoryLabel']}): {item['summary']}"
+        )
         lines.append(f"  - Install: `bp theme install {item['rawInstallUrl']}`")
         lines.append(f"  - SHA-256: `{item['sha256']}`")
     lines.append("")
     return "\n".join(lines)
 
 
+def prune_children(parent: Path, keep_names: set):
+    if not parent.is_dir():
+        return
+    for entry in parent.iterdir():
+        if entry.name in keep_names:
+            continue
+        if entry.is_dir():
+            shutil.rmtree(entry)
+        else:
+            entry.unlink()
+
+
+def sync_demo_artifact(tid: str, demo_src: Path, demo_dst: Path, blueprint_bin: str, env: dict):
+    if demo_dst.exists():
+        shutil.rmtree(demo_dst)
+    shutil.copytree(demo_src, demo_dst)
+    run_cmd([blueprint_bin, "init", str(demo_dst), "--theme", tid], env=env)
+
+
+def run_rendered_check(blueprint_bin: str, target: Path, env: dict, strict_unverified: bool = False):
+    out = run_cmd([blueprint_bin, "check", str(target), "--rendered", "--json"], env=env)
+    report = json.loads(out)
+    if not report.get("pass") or report.get("rendered") != "passed":
+        raise RuntimeError(f"rendered check failed for {target}: {out}")
+    unverified = report.get("unverified") or []
+    if strict_unverified and unverified:
+        raise RuntimeError(f"rendered check reported unverified items for {target}: {json.dumps(unverified)}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Validate theme contributions and build the static Blueprint Themes site.")
     parser.add_argument("--blueprint", default="blueprint", help="Path to blueprint CLI binary")
-    parser.add_argument("--check", action="store_true", help="Verify all PR contribution rules and zero site/ drift")
+    parser.add_argument("--check", action="store_true", help="Validate themes and web sources without writing site/")
+    parser.add_argument("--rendered", action="store_true", help="Run rendered Chromium checks on built site/ and demos")
     args = parser.parse_args()
 
     repo_root = Path(__file__).resolve().parent.parent
     themes_dir = repo_root / "themes"
+    web_dir = repo_root / "web"
     site_dir = repo_root / "site"
+    out_assets_dir = site_dir / "assets"
+    out_previews_dir = out_assets_dir / "previews"
     out_themes_dir = site_dir / "themes"
-    out_previews_dir = site_dir / "assets" / "previews"
-    demos_dir = site_dir / "demos"
-    template_path = repo_root / "scripts" / "site_template.html"
+    out_locales_dir = site_dir / "locales"
+    out_demos_dir = site_dir / "demos"
+    template_path = web_dir / "index.html"
+    ui_zh_path = web_dir / "locales" / "ui.zh-CN.json"
+    web_manifest_path = web_dir / ".blueprint.json"
 
-    theme_ids, dir_errors = validate_themes_dir(themes_dir)
+    theme_ids, locale_files, dir_errors = validate_themes_dir(themes_dir)
     if dir_errors:
         for err in dir_errors:
             print(f"ERROR: {err}", file=sys.stderr)
@@ -243,7 +215,15 @@ def main():
         print("ERROR: no themes found in themes/", file=sys.stderr)
         return 1
 
+    ui_zh, ui_zh_errs = load_ui_zh_locale(ui_zh_path)
+    if ui_zh_errs:
+        for err in ui_zh_errs:
+            print(f"ERROR: {err}", file=sys.stderr)
+        return 1
+
     entries = []
+    theme_zh_map = {}
+    built_demos = []
     errors = []
 
     with tempfile.TemporaryDirectory(prefix="bp-themes-scan-") as tmp_str:
@@ -255,17 +235,34 @@ def main():
         isolated_env.pop("BLUEPRINT_THEMES_DIR", None)
 
         if not args.check:
-            out_themes_dir.mkdir(parents=True, exist_ok=True)
-            out_previews_dir.mkdir(parents=True, exist_ok=True)
+            for d in (site_dir, out_assets_dir, out_previews_dir, out_themes_dir, out_locales_dir, out_demos_dir):
+                d.mkdir(parents=True, exist_ok=True)
+            if not (site_dir / ".blueprint.json").exists() and web_manifest_path.is_file():
+                shutil.copy2(web_manifest_path, site_dir / ".blueprint.json")
+            for asset in sorted((web_dir / "assets").iterdir()):
+                if asset.is_file():
+                    shutil.copy2(asset, out_assets_dir / asset.name)
+
+        keep_theme_dirs = set()
+        keep_previews = set()
+        keep_demos = set()
 
         for tid in theme_ids:
-            pkg_src = themes_dir / f"{tid}.bptheme"
-            json_src = themes_dir / f"{tid}.json"
-            webp_src = themes_dir / f"{tid}.webp"
+            theme_dir = themes_dir / tid
+            pkg_src = theme_dir / f"{tid}.bptheme"
+            json_src = theme_dir / f"{tid}.json"
+            webp_src = theme_dir / f"{tid}.webp"
 
-            meta, meta_errs = validate_meta_json(tid, json_src, site_dir)
+            meta, meta_errs = validate_meta_json(tid, json_src, theme_dir)
             errors.extend(meta_errs)
             errors.extend(validate_webp(tid, webp_src))
+
+            if tid in locale_files:
+                zh_entry, zh_errs = validate_theme_zh_locale(tid, locale_files[tid])
+                errors.extend(zh_errs)
+                if zh_entry:
+                    theme_zh_map[tid] = zh_entry
+
             if meta is None:
                 continue
 
@@ -273,12 +270,12 @@ def main():
                 install_out = run_cmd([args.blueprint, "theme", "install", str(pkg_src), "--force", "--json"], env=isolated_env)
                 install_report = json.loads(install_out)
             except Exception as exc:
-                errors.append(f"themes/{tid}.bptheme: blueprint theme install failed: {exc}")
+                errors.append(f"themes/{tid}/{tid}.bptheme: blueprint theme install failed: {exc}")
                 continue
 
             if install_report.get("id") != tid:
                 errors.append(
-                    f"themes/{tid}.bptheme: internal metadata id {install_report.get('id')!r} does not match filename {tid!r}"
+                    f"themes/{tid}/{tid}.bptheme: internal metadata id {install_report.get('id')!r} does not match directory {tid!r}"
                 )
                 continue
 
@@ -286,17 +283,17 @@ def main():
                 check_out = run_cmd([args.blueprint, "theme", "check", tid, "--json"], env=isolated_env)
                 check_report = json.loads(check_out)
             except Exception as exc:
-                errors.append(f"themes/{tid}.bptheme: blueprint theme check failed: {exc}")
+                errors.append(f"themes/{tid}/{tid}.bptheme: blueprint theme check failed: {exc}")
                 continue
 
             if not check_report.get("pass") or not check_report.get("themes"):
-                errors.append(f"themes/{tid}.bptheme: theme check did not pass")
+                errors.append(f"themes/{tid}/{tid}.bptheme: theme check did not pass")
                 continue
 
             checked = check_report["themes"][0]
             version = checked.get("version") or install_report.get("version") or ""
             if not version:
-                errors.append(f"themes/{tid}.bptheme: package must declare a SemVer version")
+                errors.append(f"themes/{tid}/{tid}.bptheme: package must declare a SemVer version")
                 continue
 
             pkg_bytes = pkg_src.read_bytes()
@@ -305,46 +302,46 @@ def main():
 
             stable_name = f"{tid}.bptheme"
             versioned_name = f"{tid}-{version}.bptheme"
-            stable_dst = out_themes_dir / stable_name
-            versioned_dst = out_themes_dir / versioned_name
-            preview_dst = out_previews_dir / f"{tid}.webp"
 
-            if args.check:
-                for dst, expected_bytes in (
-                    (stable_dst, pkg_bytes),
-                    (versioned_dst, pkg_bytes),
-                    (preview_dst, webp_bytes),
-                ):
-                    if not dst.exists() or dst.read_bytes() != expected_bytes:
-                        errors.append(f"stale generated file: {dst.relative_to(repo_root)} (run python3 scripts/build.py)")
-            else:
-                stable_dst.write_bytes(pkg_bytes)
-                versioned_dst.write_bytes(pkg_bytes)
-                preview_dst.write_bytes(webp_bytes)
+            if not args.check:
+                theme_out_dir = out_themes_dir / tid
+                theme_out_dir.mkdir(parents=True, exist_ok=True)
+                (theme_out_dir / stable_name).write_bytes(pkg_bytes)
+                (theme_out_dir / versioned_name).write_bytes(pkg_bytes)
+                prune_children(theme_out_dir, {stable_name, versioned_name})
+                keep_theme_dirs.add(tid)
 
-            demo_dir = demos_dir / tid
-            if (demo_dir / ".blueprint.json").exists():
-                if args.check:
-                    demo_check = json.loads(run_cmd([args.blueprint, "check", str(demo_dir), "--json"], env=isolated_env))
-                    if not demo_check.get("pass"):
-                        errors.append(f"demo check failed: {demo_dir.relative_to(repo_root)}")
-                else:
-                    run_cmd([args.blueprint, "theme", "sync", str(demo_dir)], env=isolated_env)
+                preview_name = f"{tid}.webp"
+                (out_previews_dir / preview_name).write_bytes(webp_bytes)
+                keep_previews.add(preview_name)
+
+                demo_src = theme_dir / "demo"
+                if (demo_src / "index.html").is_file():
+                    demo_dst = out_demos_dir / tid
+                    sync_demo_artifact(tid, demo_src, demo_dst, args.blueprint, isolated_env)
+                    keep_demos.add(tid)
+                    built_demos.append(demo_dst)
+
+            cat_slug = meta["category"]
+            mode_val = checked.get("mode") or "light"
+            if mode_val not in MODE_LABELS:
+                mode_val = "light"
 
             entry = {
                 "id": tid,
                 "title": meta["title"].strip(),
-                "category": meta["category"],
+                "category": cat_slug,
+                "categoryLabel": ALLOWED_CATEGORIES[cat_slug],
                 "summary": meta["summary"].strip(),
                 "author": meta["author"].strip(),
                 "version": version,
-                "mode": checked.get("mode") or "light",
+                "mode": mode_val,
                 "sha256": pkg_sha256,
                 "packageBytes": len(pkg_bytes),
-                "packagePath": f"./themes/{stable_name}",
-                "versionedPackagePath": f"./themes/{versioned_name}",
-                "rawInstallUrl": f"{RAW_BASE}/{stable_name}",
-                "rawVersionedUrl": f"{RAW_BASE}/{versioned_name}",
+                "packagePath": f"./themes/{tid}/{stable_name}",
+                "versionedPackagePath": f"./themes/{tid}/{versioned_name}",
+                "rawInstallUrl": f"{RAW_BASE}/{tid}/{stable_name}",
+                "rawVersionedUrl": f"{RAW_BASE}/{tid}/{versioned_name}",
                 "previewImage": f"./assets/previews/{tid}.webp",
             }
             if meta.get("demo"):
@@ -358,10 +355,19 @@ def main():
                 print(f"ERROR: {err}", file=sys.stderr)
             return 1
 
+        if args.check:
+            print(f"OK: validated {len(entries)} themes, schema, locales, and .bptheme packages")
+            return 0
+
+        prune_children(out_themes_dir, keep_theme_dirs)
+        prune_children(out_previews_dir, keep_previews)
+        prune_children(out_demos_dir, keep_demos)
+
         template = template_path.read_text(encoding="utf-8")
         rendered_html = (
             template.replace("{{CATEGORIES}}", render_categories_html(entries))
             .replace("{{CARDS}}", render_cards_html(entries))
+            .replace("{{TOTAL_THEMES}}", str(len(entries)))
         )
         index_payload = {
             "schemaVersion": 1,
@@ -369,29 +375,30 @@ def main():
             "rawBaseUrl": RAW_BASE,
             "themes": entries,
         }
-        index_text = json.dumps(index_payload, indent=2) + "\n"
-        llms_text = render_llms_txt(entries)
-
-        outputs = {
-            site_dir / "index.html": rendered_html,
-            site_dir / "index.json": index_text,
-            site_dir / "llms.txt": llms_text,
+        zh_bundle = {
+            "meta": ui_zh["meta"],
+            "copy": ui_zh["copy"],
+            "categories": ui_zh["categories"],
+            "modes": ui_zh["modes"],
+            "ui": ui_zh["ui"],
+            "themes": theme_zh_map,
         }
 
-        if args.check:
-            for path, expected in outputs.items():
-                if not path.exists() or path.read_text(encoding="utf-8") != expected:
-                    errors.append(f"stale generated file: {path.relative_to(repo_root)} (run python3 scripts/build.py)")
-            if errors:
-                for err in errors:
-                    print(f"ERROR: {err}", file=sys.stderr)
-                return 1
-            print(f"OK: validated {len(entries)} themes, PR schema, .bptheme packages, and generated site")
-            return 0
-
-        for path, content in outputs.items():
-            path.write_text(content, encoding="utf-8")
+        (site_dir / "index.html").write_text(rendered_html, encoding="utf-8")
+        (site_dir / "index.json").write_text(json.dumps(index_payload, indent=2) + "\n", encoding="utf-8")
+        (site_dir / "llms.txt").write_text(render_llms_txt(entries), encoding="utf-8")
+        (out_locales_dir / "zh-CN.js").write_text(
+            "window.__BP_THEMES_ZH__ = " + json.dumps(zh_bundle, ensure_ascii=False, indent=2) + ";\n",
+            encoding="utf-8",
+        )
         print(f"Built {len(entries)} themes into {site_dir}")
+
+        if args.rendered:
+            run_rendered_check(args.blueprint, site_dir, isolated_env, strict_unverified=True)
+            for demo_dst in built_demos:
+                run_rendered_check(args.blueprint, demo_dst, isolated_env, strict_unverified=False)
+            print(f"OK: rendered checks passed for site/ and {len(built_demos)} sample demo(s)")
+
         return 0
 
 

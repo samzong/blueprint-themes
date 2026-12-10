@@ -1,0 +1,8 @@
+{
+  "id": "pitch",
+  "title": "Pitch",
+  "category": "landing",
+  "summary": "Scroll-snap keynote launch page with magnetic rail and terminal proof blocks.",
+  "author": "samzong",
+  "demo": "./demos/pitch/"
+}

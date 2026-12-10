@@ -1,0 +1,56 @@
+{
+  "meta": {
+    "title": "Blueprint 主题中心",
+    "description": "预览并通过单个 .bptheme 链接一键安装可复用的 Blueprint 视觉主题。"
+  },
+  "copy": {
+    "brandTitle": "Blueprint Themes",
+    "submitTheme": "提交主题",
+    "heroEyebrow": "BLUEPRINT 主题中心",
+    "heroBadge": "便携 .bptheme 归档",
+    "heroTitle": "Blueprint 主题中心",
+    "heroSubPrefix": "在线预览视觉风格，通过一条 ",
+    "heroSubSuffix": " 链接直接安装到本地与项目。",
+    "qs1Step": "STEP 01 · 安装命令行",
+    "qs2Step": "STEP 02 · 安装并启用主题",
+    "filterAll": "全部",
+    "livePreview": "在线预览",
+    "previewBtn": "预览",
+    "downloadBtn": "下载",
+    "emptyState": "未找到匹配的主题，请尝试其他关键词或分类。",
+    "prevPage": "上一页",
+    "nextPage": "下一页",
+    "poweredBy": "Powered by",
+    "vpDesktop": "桌面端",
+    "vpMobile": "移动端",
+    "modalDownload": "下载 .bptheme",
+    "modalNewTab": "新标签页打开 ↗",
+    "modalClose": "关闭"
+  },
+  "categories": {
+    "slides": "演示文稿",
+    "reports": "报告与文档",
+    "dashboards": "看板与工具",
+    "landing": "产品发布",
+    "editorial": "专栏与作品"
+  },
+  "modes": {
+    "light": "浅色",
+    "dark": "深色",
+    "both": "深浅双色"
+  },
+  "ui": {
+    "searchPlaceholder": "搜索主题名称、用途或作者...",
+    "copyCmd": "复制安装命令",
+    "copied": "已复制",
+    "switchToEn": "Switch to English",
+    "switchToZh": "切换为中文",
+    "langButtonToZh": "中文",
+    "toggleDark": "切换为深色模式",
+    "toggleLight": "切换为浅色模式",
+    "githubAria": "访问 Blueprint GitHub 仓库",
+    "openPreviewAria": "打开在线预览：",
+    "pageSummary": "显示第 {start}–{end} 个，共 {total} 个主题",
+    "pageAria": "第 {page} 页"
+  }
+}

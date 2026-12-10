@@ -1,0 +1,8 @@
+{
+  "id": "briefing",
+  "title": "Briefing",
+  "category": "reports",
+  "summary": "Multi-chapter strategy and architecture briefing with interactive SVG export.",
+  "author": "samzong",
+  "demo": "./demos/briefing/"
+}

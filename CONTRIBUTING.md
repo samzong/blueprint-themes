@@ -1,52 +1,26 @@
 # Contributing a Theme
 
-Every Theme submission adds one self-contained triplet under `themes/` and refreshes the generated site with `scripts/build.py`.
-Pull requests run automated CI checks against the Blueprint CLI before review.
+Read [README.md](README.md) for the complete guide to authoring and packing a Blueprint Theme Kit.
+Use this checklist when you prepare a pull request.
 
-## Submission files
+## Pull request files
 
-Add three files with the same lowercase kebab-case `<id>` inside `themes/`:
+Add one directory at `themes/<id>/` with a lowercase kebab-case `<id>`:
 
-1. `themes/<id>.bptheme`: packaged with `blueprint theme pack ./your-theme -o themes/<id>.bptheme`.
-2. `themes/<id>.json`: metadata that drives the directory card and category filter.
-3. `themes/<id>.webp`: a `16:10` WebP preview image (`1280x800` recommended, at most `300 KB`).
+1. `themes/<id>/<id>.bptheme`: archive packed with `bp theme pack ./your-theme -o themes/<id>/<id>.bptheme`.
+2. `themes/<id>/<id>.json`: metadata with `id`, `title`, `category` (`slides`, `reports`, `dashboards`, `landing`, or `editorial`), `summary`, `author`, and optional `demo` or `homepage`.
+3. `themes/<id>/<id>.webp`: `16:10` WebP cover image (`1280x800` recommended, `300 KB` maximum).
+4. `themes/<id>/<id>.zh-CN.json` (optional): Simplified Chinese summary (`{"summary": "..."}`, `6` to `100` characters).
+5. `themes/<id>/demo/` (optional): authored `index.html`, `llms.txt`, and optional `assets/custom.css` when `demo` is `./demos/<id>/`. Do not commit `.blueprint.json` or unpacked `assets/theme/` files.
 
-Do not commit unpacked source directories under `themes/`.
+## Local verification
 
-## Metadata schema (`themes/<id>.json`)
-
-```json
-{
-  "id": "editorial",
-  "title": "Editorial",
-  "category": "Editorial",
-  "summary": "Long-form reading layout with serif headlines, fine dividers, and print styles.",
-  "author": "your-github-handle",
-  "demo": "https://example.com/editorial-demo"
-}
-```
-
-Required fields:
-
-- `id`: lowercase kebab-case, matching the filename `<id>` and the internal `id` inside `<id>.bptheme`.
-- `title`: `1` to `32` characters on one line.
-- `category`: one of `Presentation`, `Briefing`, `Console`, `Pitch`, `Documentation`, `Editorial`, `Dashboard`, or `Diagram`.
-- `summary`: one concise sentence (`10` to `100` characters, no line breaks).
-- `author`: GitHub handle or author name (`1` to `40` characters).
-
-Optional fields:
-
-- `demo`: an `https://` live demo URL, or `./demos/<id>/` when an interactive sample Artifact exists under `site/demos/<id>/`.
-- `homepage`: an `https://` repository or project URL.
-
-## Build and verify before opening a PR
-
-Run the validator and build script locally:
+Run these commands from the repository root before you open your pull request:
 
 ```bash
-python3 scripts/build.py
-python3 scripts/build.py --check
-blueprint check site --rendered --json
+python3 scripts/build.py --rendered
+bp preview site --open
 ```
 
-CI automatically runs `scripts/build.py --check`, which installs every `themes/<id>.bptheme` in an isolated environment, runs `blueprint theme check <id> --json`, verifies internal ID and SemVer metadata, checks WebP headers and size limits, and confirms zero drift in `site/`.
+Do not commit the generated `site/` directory.
+CI builds `site/` from `themes/` and `web/` and runs the same rendered checks on every pull request.
