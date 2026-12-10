@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en" data-theme-mode="system" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Workbench Theme Demo — Blueprint</title>
+  <link rel="alternate" type="text/markdown" title="LLMs Summary" href="./llms.txt">
+  <style>@layer runtime, theme;</style>
+  <link rel="stylesheet" href="./assets/theme/theme.css">
+  <link rel="stylesheet" href="./assets/custom.css">
+  <script src="./assets/theme/theme.js" defer></script>
+</head>
+<body data-layout="workbench">
+  <div class="page-shell">
+    <header class="top-note">
+      <div>
+        <h1 class="note-brand">Blueprint Workbench · v0.3.2</h1>
+        <p class="note-sub">High-density multi-tab console with light, dark, and system appearance, keyboard tab switching (1–3), and live review state.</p>
+      </div>
+      <div class="preview-tools">
+        <div class="pill-track" role="group" aria-label="Appearance mode">
+          <button type="button" class="pill-seg" data-theme-mode="light" aria-pressed="false">Light</button>
+          <button type="button" class="pill-seg" data-theme-mode="dark" aria-pressed="false">Dark</button>
+          <button type="button" class="pill-seg" data-theme-mode="system" aria-pressed="true">System</button>
+        </div>
+        <button type="button" id="layout-toggle" class="chrome-btn" data-label-expand="All views" data-label-collapse="Single tab">All views</button>
+      </div>
+    </header>
+
+    <main class="stage-window">
+      <div class="window-chrome">
+        <div class="view-tabs" role="tablist" aria-label="Workbench views">
+          <button type="button" id="tab-overview" class="vtab" role="tab" aria-selected="true" aria-controls="panel-overview">
+            <span class="key-badge">1</span> Overview
+          </button>
+          <button type="button" id="tab-sim" class="vtab" role="tab" aria-selected="false" aria-controls="panel-sim" tabindex="-1">
+            <span class="key-badge">2</span> Capacity Simulator
+          </button>
+          <button type="button" id="tab-review" class="vtab" role="tab" aria-selected="false" aria-controls="panel-review" tabindex="-1">
+            <span class="key-badge">3</span> Keep / Drop Review
+          </button>
+        </div>
+        <div class="quota-strip">
+          <span class="quota-item">4 Flagship Themes</span>
+          <span class="quota-item">10 MiB Archive Cap</span>
+        </div>
+      </div>
+
+      <section id="panel-overview" class="view-panel" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="pane-head">
+          <h2>Theme Verification Telemetry</h2>
+          <p class="view-lead">Every packaged theme runs static, contrast, and rendered checks before publication.</p>
+        </div>
+        <div class="kpi-grid">
+          <article class="kpi-card">
+            <span class="kpi-label">Active Themes</span>
+            <span class="kpi-num">4</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Rendered Gate</span>
+            <span class="kpi-num">100%</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Max Archive</span>
+            <span class="kpi-num">10 MiB</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Host Scripts</span>
+            <span class="kpi-num">0</span>
+          </article>
+        </div>
+        <div class="table-region">
+          <table>
+            <thead>
+              <tr>
+                <th>Theme ID</th>
+                <th>Version</th>
+                <th>Appearance</th>
+                <th>Invariants</th>
+                <th>Primary Use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>stage</code></td>
+                <td>0.2.0</td>
+                <td>Light + dark slides</td>
+                <td>Verified</td>
+                <td>16:9 Reveal.js stage presentations</td>
+              </tr>
+              <tr>
+                <td><code>briefing</code></td>
+                <td>0.5.0</td>
+                <td>Light + cobalt + spotlight</td>
+                <td>Verified</td>
+                <td>Strategy alignment and architecture briefings</td>
+              </tr>
+              <tr>
+                <td><code>workbench</code></td>
+                <td>0.3.2</td>
+                <td>Light / Dark / System</td>
+                <td>Verified</td>
+                <td>Multi-tab operations and engineering consoles</td>
+              </tr>
+              <tr>
+                <td><code>pitch</code></td>
+                <td>0.3.2</td>
+                <td>Light + terminal focal</td>
+                <td>Verified</td>
+                <td>Scroll-snap keynote pitches</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="panel-sim" class="view-panel" role="tabpanel" aria-labelledby="tab-sim" hidden>
+        <div class="pane-head">
+          <h2>CDN Transfer Budget Simulator</h2>
+          <p class="view-lead">Estimate cold-cache download latency and monthly static asset bandwidth.</p>
+        </div>
+        <div class="sim-pane">
+          <div class="sim-controls">
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="sim-size">Package size (KB)</label>
+                <output id="sim-size-val" for="sim-size">90 KB</output>
+              </div>
+              <input id="sim-size" type="range" min="10" max="500" step="10" value="90">
+            </div>
+            <div class="slider-field">
+              <div class="slider-label-row">
+                <label for="sim-installs">Daily installs</label>
+                <output id="sim-installs-val" for="sim-installs">1,200</output>
+              </div>
+              <input id="sim-installs" type="range" min="100" max="10000" step="100" value="1200">
+            </div>
+          </div>
+          <div class="sim-result">
+            <span id="sim-badge" class="sim-outcome-badge">Within free static tier</span>
+            <p id="sim-summary" class="sim-details">3.24 GB / month across 36,000 monthly installs.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-review" class="view-panel" role="tabpanel" aria-labelledby="tab-review" hidden>
+        <div class="pane-head">
+          <h2>Keep / Drop Catalog Review</h2>
+          <p class="view-lead">Built-in review cards wired automatically by <code>assets/theme/theme.js</code>.</p>
+        </div>
+        <div class="review-toolbar">
+          <span data-review-progress>0 / 2 decided</span>
+        </div>
+        <article class="review-card" data-review-id="flagship-pack">
+          <h3>Include versioned archive links alongside latest alias</h3>
+          <div class="review-choice">
+            <label><input type="radio" name="review-flagship-pack" value="keep"> Keep</label>
+            <label><input type="radio" name="review-flagship-pack" value="drop"> Drop</label>
+            <button type="button" class="review-clear" data-review-clear="flagship-pack">Clear</button>
+          </div>
+        </article>
+        <article class="review-card" data-review-id="llms-index">
+          <h3>Publish llms.txt alongside index.json for agent discovery</h3>
+          <div class="review-choice">
+            <label><input type="radio" name="review-llms-index" value="keep"> Keep</label>
+            <label><input type="radio" name="review-llms-index" value="drop"> Drop</label>
+            <button type="button" class="review-clear" data-review-clear="llms-index">Clear</button>
+          </div>
+        </article>
+        <div class="review-reply">
+          <label for="review-output">Generated decision summary</label>
+          <textarea id="review-output" rows="3" readonly data-review-output></textarea>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script>
+    (function () {
+      const sizeInput = document.getElementById("sim-size");
+      const installsInput = document.getElementById("sim-installs");
+      const sizeOut = document.getElementById("sim-size-val");
+      const installsOut = document.getElementById("sim-installs-val");
+      const summary = document.getElementById("sim-summary");
+      const badge = document.getElementById("sim-badge");
+      if (!sizeInput || !installsInput) return;
+      function update() {
+        const kb = Number(sizeInput.value);
+        const daily = Number(installsInput.value);
+        const monthly = daily * 30;
+        const gb = (kb * monthly) / (1024 * 1024);
+        sizeOut.textContent = kb + " KB";
+        installsOut.textContent = daily.toLocaleString("en-US");
+        summary.textContent = gb.toFixed(2) + " GB / month across " + monthly.toLocaleString("en-US") + " monthly installs.";
+        badge.textContent = gb <= 50 ? "Within free static tier" : "Consider CDN cache rules";
+      }
+      sizeInput.addEventListener("input", update);
+      installsInput.addEventListener("input", update);
+      update();
+    })();
+  </script>
+</body>
+</html>

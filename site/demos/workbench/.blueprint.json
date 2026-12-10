@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "projectId": "613a34fd-588e-4b24-aaf4-25c3a1dbf308",
+  "name": "workbench",
+  "entry": "index.html",
+  "createdWith": "0.5.1-0.20261210072348-604dff2c036a",
+  "deployment": null,
+  "theme": {
+    "source": "user",
+    "version": "0.3.2",
+    "assets": {
+      "assets/theme/theme.css": "0a06df04d8c4a1ef58617ecb8d11bd135af8452d017a4e4886633cb777890f65",
+      "assets/theme/theme.js": "481ce48dce32f624222b5ad5d3adefe98154a66f3f9e852fce903e1135836cf9"
+    },
+    "id": "workbench",
+    "sha256": "909118aa67f930ba63344daf4b8682d6a73b3c44a848abcebd4c21a839796a8d"
+  }
+}

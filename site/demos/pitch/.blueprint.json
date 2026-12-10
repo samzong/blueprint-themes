@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "projectId": "ac5ccb85-3907-4252-a6d8-5a1a57ae8783",
+  "name": "pitch",
+  "entry": "index.html",
+  "createdWith": "0.5.1-0.20261210072348-604dff2c036a",
+  "deployment": null,
+  "theme": {
+    "source": "user",
+    "version": "0.3.2",
+    "assets": {
+      "assets/theme/theme.css": "65aa2a5d060a8b0e762575247aaa0595c828e51d5c3cf802ab4a5125e186afe7",
+      "assets/theme/theme.js": "eb7d609635f3bffb6235e3fc06c0456592bfb670477f8f2a7dcfda025455ca76"
+    },
+    "id": "pitch",
+    "sha256": "0175890c8f73cc1847707f30da1c1be11ea73cfddad7348e1e31bab81f633b9e"
+  }
+}

@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Clone blueprint CLI
+        run: git clone --depth 1 https://github.com/samzong/blueprint.git /tmp/blueprint
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: /tmp/blueprint/go.mod
+          cache: true
+          cache-dependency-path: /tmp/blueprint/go.sum
+      - name: Build blueprint CLI
+        run: |
+          mkdir -p /tmp/bin
+          CGO_ENABLED=0 go -C /tmp/blueprint build -trimpath -o /tmp/bin/blueprint ./cmd/blueprint
+          /tmp/bin/blueprint --version
+      - name: Verify theme kits, packages, catalog, and demos
+        run: python3 scripts/build.py --blueprint /tmp/bin/blueprint --check
+      - name: Run rendered checks on showcase and demos
+        run: |
+          set -euo pipefail
+          /tmp/bin/blueprint check site --rendered --json
+          for id in stage briefing workbench pitch; do
+            BLUEPRINT_THEMES_DIR="$PWD/themes" /tmp/bin/blueprint check "site/demos/$id" --rendered --json
+          done
+      - name: Check authored files for CJK literals
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import pathlib, re, sys
+
+          han = re.compile(r"[\u4e00-\u9fff]")
+          targets = [
+              pathlib.Path("README.md"),
+              pathlib.Path("AGENTS.md"),
+              pathlib.Path("scripts/build.py"),
+              pathlib.Path("site/index.html"),
+              pathlib.Path("site/index.json"),
+              pathlib.Path("site/llms.txt"),
+              pathlib.Path("site/assets/custom.css"),
+              pathlib.Path("site/assets/showcase.js"),
+          ]
+          targets.extend(sorted(pathlib.Path("site/demos").glob("*/index.html")))
+          failed = False
+          for path in targets:
+              if not path.exists():
+                  continue
+              text = path.read_text(encoding="utf-8")
+              if han.search(text):
+                  print(f"CJK literal found in {path}", file=sys.stderr)
+                  failed = True
+          sys.exit(1 if failed else 0)
+          PY

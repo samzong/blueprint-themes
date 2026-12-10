@@ -1,0 +1,63 @@
+# Briefing Theme Demo — Blueprint
+
+BLUEPRINT BRIEFING / THEME SPECIMEN · v0.5.0
+
+# Operating Boundaries for Portable Design Systems
+
+Multi-chapter strategy alignment with cobalt covers, structured analytical grids, interactive SVG diagrams, and deep-ink thesis spotlights.
+
+4 Chapters Keyboard Paging + Rail Interactive SVG Export
+
+01 · System Boundaries
+
+## Separate authoring, packaging, and delivery
+
+Each layer owns one contract. Visual updates travel through versioned `.bptheme` archives without editing authored HTML.
+
+Source
+
+### Theme Kit
+
+Holds `THEME.md` guidance, `theme.json` palette tokens, and portable CSS/JS under `assets/`.
+
+Distribution
+
+### Deterministic Archive
+
+Packs sorted entries with fixed timestamps into a `.bptheme` Zip verified by SHA-256 before staging.
+
+Artifact
+
+### Sacred HTML
+
+Consumes synced browser assets under `assets/theme/` while keeping project overrides in unlayered `custom.css`.
+
+> Diagram: Theme Delivery Flow · Authoring source flows through theme pack to static hosting and blueprint theme install into local scoped stores. · Theme Kit Source · themes/<id>/ · Static .bptheme · HTTPS + SHA-256 · Scoped Library · project > user · HTML Artifact · theme sync
+
+Hover or focus the diagram to reveal Copy for AI, Download SVG, and 2x PNG export actions.
+
+02 · Responsibility Matrix
+
+## Clear ownership prevents asset drift
+
+| Surface | Theme Author | Blueprint CLI | Artifact Owner |
+| --- | --- | --- | --- |
+| Palette contrast & invariants | Owns | Verifies | Consumes |
+| Archive validation & atomic staging | Follows | Owns | Triggers |
+| HTML copy & custom overrides | Never edits | Preserves | Owns |
+
+03 · Core Thesis
+
+## Portability beats centralized lock-in
+
+Any static HTTP server can distribute a signed, verifiable Theme Kit when the archive carries the contract.
+
+Step 01 Pack deterministic .bptheme
+
+->
+
+Step 02 Host on any HTTPS origin
+
+->
+
+Step 03 Install & sync safely

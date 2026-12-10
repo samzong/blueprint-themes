@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "projectId": "b389c977-bf99-4353-ade3-235cfa845c38",
+  "name": "stage",
+  "entry": "index.html",
+  "createdWith": "0.5.1-0.20261210072348-604dff2c036a",
+  "deployment": null,
+  "theme": {
+    "source": "user",
+    "version": "0.2.0",
+    "assets": {
+      "assets/theme/reveal-close.svg": "48321b8d34db1286282659a4eae54020a258f7f415ecadf5dacd6e7eba2bfc1a",
+      "assets/theme/reveal-external.svg": "61777dbd26126870ed568aeb6268000222573c2343830d12313baeec6ca9c06f",
+      "assets/theme/reveal-spinner.gif": "b83be4b557aad1521c9412b94274544629f0493148db061a0967dbbb126ea787",
+      "assets/theme/theme.css": "b0b87f9763646e582d98af08d4ecc8f05c9ea9dbee3053a647eb3ad9cdf43b71",
+      "assets/theme/theme.js": "8fcfa209ad5726b3fffd9674d00ab29ae3a05a368d7fc70907114bce95f402b0"
+    },
+    "id": "stage",
+    "sha256": "312154346a0dd4dbe051e4a91168ac5e1ac2f5ad52e72d555e2380b19379b65c"
+  }
+}

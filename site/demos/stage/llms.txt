@@ -1,0 +1,76 @@
+# Stage Theme Demo — Blueprint
+
+## Slide 1
+
+Blueprint Stage · v0.2.0
+
+# Deterministic Static Delivery
+
+Self-contained 16:9 HTML decks authored directly in one file with offline Reveal.js, Speaker View, and rendered validation.
+
+1920 x 1080 Stage Press S for Speaker View ?print-pdf Ready
+
+Speaker notes:
+Welcome everyone. Press S during a live talk to open the dual-screen Speaker View with timer, next-slide preview, and verbatim notes.
+
+## Slide 2
+
+01 · Workflow
+
+## Three commands from brief to live deck
+
+01
+
+### Install Theme
+
+Fetch a verified `.bptheme` archive over HTTPS and store browser assets once.
+
+->
+
+02
+
+### Author HTML
+
+Write semantic slides inside `index.html` with zero bundler or compile step.
+
+->
+
+03
+
+### Verify & Publish
+
+Run headless Chromium 1920x1080 overflow checks and deploy static assets.
+
+Managed browser assets live in assets/theme/. Deck overrides belong in assets/custom.css.
+
+Speaker notes:
+Walk through each step slowly. Highlight that there is no webpack or Vite compilation step before preview or deploy.
+
+## Slide 3
+
+02 · Verification
+
+## Every slide passes automated stage gates
+
+| Gate | Scope | Contract | Status |
+| --- | --- | --- | --- |
+| Static check | HTML, CSS, SVG, llms.txt | Valid links and portable assets | Enforced |
+| Rendered CDP | Every slide and fragment | Zero overflow at 1920x1080 | Enforced |
+| Contrast audit | Light and dark chapters | Text >= 4.5:1, marks >= 3.0:1 | Enforced |
+| Package lock | .bptheme archive install | 64 files, 10 MiB, zero host scripts | Enforced |
+
+Speaker notes:
+Point to the rendered CDP row: Blueprint boots local headless Chromium, waits for Reveal.isReady(), and checks every slide and fragment.
+
+## Slide 4
+
+03 · Start Now
+
+## Install Stage in one command
+
+`blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme`
+
+BLUEPRINT STAGE
+
+Speaker notes:
+Close on the install command. Mention --project for repository-scoped installation into .blueprint/themes/stage.
