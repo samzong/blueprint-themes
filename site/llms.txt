@@ -1,62 +1,28 @@
 # Blueprint Themes
 
-Curated Theme Kits (.bptheme) and interactive sample Artifacts for Blueprint.
+Portable .bptheme visual systems for Blueprint.
 
-Install any Theme directly with the Blueprint CLI:
-
+Install Blueprint CLI:
 ```bash
-blueprint theme install <https-url-to-bptheme>
+brew tap samzong/tap && brew trust samzong/tap && brew install blueprint
 ```
 
-Pass `--project` to install a Theme into `./.blueprint/themes/<id>/` for one repository instead of the user Themes directory.
+Install any Theme:
+```bash
+bp theme install <https-url-to-bptheme>
+```
 
-## Available Themes
+## Themes
 
-### stage (v0.2.0)
-
-Self-contained 16:9 Reveal.js stage presentation Theme authored directly in index.html, with offline Speaker View (S), ?print-pdf support, multi-locale templates, crisp paper grid surfaces, dark-navy chapter covers, flow pipelines, and evidence matrices.
-
-- Mode: `light`
-- Package size: `73601` bytes
-- Archive SHA-256: `e52411b48c9cb0809a1ac7a78504d7bfcb4742ab2d384028bb7796bd823b146c`
-- Install command: `blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme`
-- Versioned package: `https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage-0.2.0.bptheme`
-- Live demo path: `./demos/stage/`
-
-### briefing (v0.5.0)
-
-Multi-chapter workshop, organizational boundary, and strategy alignment briefing pages with full-bleed cobalt covers, cover brand lockups, crisp paper analytical chapters, deep-ink thesis spotlights, focal lead highlights, proximity chapter snapping, keyboard paging with fullscreen and bilingual rail slots, 3-column brief grids, stage pipelines, 5-tone capability matrices, interactive SVG diagram frames with Copy for AI and SVG/PNG download actions, RACI ownership matrices, coverage comparison bars, capability ladders, and stage-gate checklists.
-
-- Mode: `light`
-- Package size: `24809` bytes
-- Archive SHA-256: `6b6e4c93267da2f9f6c6232ce8ec245294a1f8ce43baa98ef8f5ff0152d338c3`
-- Install command: `blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme`
-- Versioned package: `https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing-0.5.0.bptheme`
-- Live demo path: `./demos/briefing/`
-
-### workbench (v0.3.2)
-
-High-density multi-tab engineering and operations workbenches, interactive workflow atlases, data dashboards, range simulators, segmented progress trackers, and keep/drop review sheets with light, dark, and system appearance.
-
-- Mode: `both`
-- Package size: `14854` bytes
-- Archive SHA-256: `ffe36f0e5791f8415b129746311dfbbf2ece9c34e637aa4a63c2870aebd3102a`
-- Install command: `blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme`
-- Versioned package: `https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench-0.3.2.bptheme`
-- Live demo path: `./demos/workbench/`
-
-### pitch (v0.3.2)
-
-Keynote-grade multi-chapter scroll-snap pitch and executive briefing pages with minimal frosted top bar, magnetic scale rail, mobile playback bar, timelines, paradigm comparisons, proof grids, compact matrices, and closing CTAs.
-
-- Mode: `light`
-- Package size: `15148` bytes
-- Archive SHA-256: `6c83f3184623798f082dc024b7a23f207790de0efaa81eac7bc003b2951ce8f8`
-- Install command: `blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme`
-- Versioned package: `https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch-0.3.2.bptheme`
-- Live demo path: `./demos/pitch/`
-
-## Machine-readable catalog
-
-- `./index.json`: full Theme manifest with versions, SHA-256 digests, package sizes, palette tokens, and demo paths.
-- Source repository: https://github.com/samzong/blueprint-themes
+- **Stage** (`stage` v0.2.0, Presentation): 16:9 Reveal.js slide deck with offline Speaker View (S) and PDF export.
+  - Install: `bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme`
+  - SHA-256: `7af98b918d610fb8f80c2288e2d7088a224136d2245328c84fa8a647b1c77d5e`
+- **Briefing** (`briefing` v0.5.0, Briefing): Multi-chapter strategy and architecture briefing with interactive SVG export.
+  - Install: `bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme`
+  - SHA-256: `6b6e4c93267da2f9f6c6232ce8ec245294a1f8ce43baa98ef8f5ff0152d338c3`
+- **Workbench** (`workbench` v0.3.2, Console): Light and dark multi-tab engineering console with simulators and review sheets.
+  - Install: `bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme`
+  - SHA-256: `ffe36f0e5791f8415b129746311dfbbf2ece9c34e637aa4a63c2870aebd3102a`
+- **Pitch** (`pitch` v0.3.2, Pitch): Scroll-snap keynote launch page with magnetic rail and terminal proof blocks.
+  - Install: `bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme`
+  - SHA-256: `6c83f3184623798f082dc024b7a23f207790de0efaa81eac7bc003b2951ce8f8`

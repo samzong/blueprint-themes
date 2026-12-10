@@ -14,19 +14,36 @@ All views
 
 ## Theme Verification Telemetry
 
-Every packaged theme runs static, contrast, and rendered checks before publication.
+Every packaged theme passes static, contrast, and rendered checks before publication.
 
-Active Themes 4
+Flagship Kits 4
 
 Rendered Gate 100%
 
-Max Archive 10 MiB
+Archive Cap 10 MiB
 
 Host Scripts 0
 
-| Theme ID | Version | Appearance | Invariants | Primary Use |
-| --- | --- | --- | --- | --- |
-| `stage` | 0.2.0 | Light + dark slides | Verified | 16:9 Reveal.js stage presentations |
-| `briefing` | 0.5.0 | Light + cobalt + spotlight | Verified | Strategy alignment and architecture briefings |
-| `workbench` | 0.3.2 | Light / Dark / System | Verified | Multi-tab operations and engineering consoles |
-| `pitch` | 0.3.2 | Light + terminal focal | Verified | Scroll-snap keynote pitches |
+### Archive Budget Utilization
+
+Stage Briefing Workbench Pitch
+
+stage.bptheme · 71.9 KB
+
+briefing.bptheme · 24.2 KB
+
+pitch.bptheme · 14.8 KB
+
+workbench.bptheme · 14.5 KB
+
+VERIFIED CONTRACT
+
+### workbench · v0.3.2
+
+Appearance Modes light · dark · system
+
+Archive Digest ffe36f0e5791...102a
+
+Rendered Invariants body 12.5-15px · .stage-window
+
+Contrast Minimum 4.5:1 text · 3.0:1 chart marks

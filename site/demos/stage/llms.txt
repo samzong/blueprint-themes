@@ -8,7 +8,31 @@ Blueprint Stage · v0.2.0
 
 Self-contained 16:9 HTML decks authored directly in one file with offline Reveal.js, Speaker View, and rendered validation.
 
-1920 x 1080 Stage Press S for Speaker View ?print-pdf Ready
+1920 x 1080 Stage Speaker View (S) ?print-pdf Ready
+
+Inputs
+
+### Brief · HTML · Markdown · SVG
+
+Author semantic slides in one file with zero bundler.
+
+Theme Kit
+
+### Stage Runtime
+
+Reveal.js + notes + paper grid tokens
+
+Blueprint CLI
+
+### Rendered Gate
+
+1920x1080 overflow & AA contrast
+
+Verified Output
+
+### Portable Static Deck + llms.txt
+
+Offline HDMI podium playback or one-command Cloudflare deploy.
 
 Speaker notes:
 Welcome everyone. Press S during a live talk to open the dual-screen Speaker View with timer, next-slide preview, and verbatim notes.

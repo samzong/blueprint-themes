@@ -9,6 +9,9 @@ on:
 permissions:
   contents: read
 
+env:
+  BLUEPRINT_COMMIT: 604dff2c036aa85e1d30874872422124eefa23b2
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -16,8 +19,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Clone blueprint CLI
-        run: git clone --depth 1 https://github.com/samzong/blueprint.git /tmp/blueprint
+      - name: Fetch pinned blueprint CLI source
+        run: |
+          git init /tmp/blueprint
+          git -C /tmp/blueprint remote add origin https://github.com/samzong/blueprint.git
+          git -C /tmp/blueprint fetch --depth 1 origin "$BLUEPRINT_COMMIT"
+          git -C /tmp/blueprint checkout --detach FETCH_HEAD
       - uses: actions/setup-go@v6
         with:
           go-version-file: /tmp/blueprint/go.mod
@@ -28,14 +35,16 @@ jobs:
           mkdir -p /tmp/bin
           CGO_ENABLED=0 go -C /tmp/blueprint build -trimpath -o /tmp/bin/blueprint ./cmd/blueprint
           /tmp/bin/blueprint --version
-      - name: Verify theme kits, packages, catalog, and demos
+      - name: Validate theme PR spec, .bptheme packages, and site build
         run: python3 scripts/build.py --blueprint /tmp/bin/blueprint --check
-      - name: Run rendered checks on showcase and demos
+      - name: Run rendered checks on site and sample demos
         run: |
           set -euo pipefail
           /tmp/bin/blueprint check site --rendered --json
-          for id in stage briefing workbench pitch; do
-            BLUEPRINT_THEMES_DIR="$PWD/themes" /tmp/bin/blueprint check "site/demos/$id" --rendered --json
+          for demo in site/demos/*; do
+            if [ -f "$demo/.blueprint.json" ]; then
+              /tmp/bin/blueprint check "$demo" --rendered --json
+            fi
           done
       - name: Check authored files for CJK literals
         shell: bash
@@ -47,14 +56,17 @@ jobs:
           han = re.compile(r"[\u4e00-\u9fff]")
           targets = [
               pathlib.Path("README.md"),
+              pathlib.Path("CONTRIBUTING.md"),
               pathlib.Path("AGENTS.md"),
               pathlib.Path("scripts/build.py"),
+              pathlib.Path("scripts/site_template.html"),
               pathlib.Path("site/index.html"),
               pathlib.Path("site/index.json"),
               pathlib.Path("site/llms.txt"),
               pathlib.Path("site/assets/custom.css"),
               pathlib.Path("site/assets/showcase.js"),
           ]
+          targets.extend(sorted(pathlib.Path("themes").glob("*.json")))
           targets.extend(sorted(pathlib.Path("site/demos").glob("*/index.html")))
           failed = False
           for path in targets:

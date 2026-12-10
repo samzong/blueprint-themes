@@ -13,9 +13,9 @@
       "assets/theme/reveal-external.svg": "61777dbd26126870ed568aeb6268000222573c2343830d12313baeec6ca9c06f",
       "assets/theme/reveal-spinner.gif": "b83be4b557aad1521c9412b94274544629f0493148db061a0967dbbb126ea787",
       "assets/theme/theme.css": "b0b87f9763646e582d98af08d4ecc8f05c9ea9dbee3053a647eb3ad9cdf43b71",
-      "assets/theme/theme.js": "8fcfa209ad5726b3fffd9674d00ab29ae3a05a368d7fc70907114bce95f402b0"
+      "assets/theme/theme.js": "96b1d49bce2e443e478a892f5d3ca1e48b44d0b1ead0af3064bf6d92b05cbde6"
     },
     "id": "stage",
-    "sha256": "312154346a0dd4dbe051e4a91168ac5e1ac2f5ad52e72d555e2380b19379b65c"
+    "sha256": "54192bb15b83b4ecd60e68722bdeda4fd1d20d538ceb306432c828341bee4c67"
   }
 }

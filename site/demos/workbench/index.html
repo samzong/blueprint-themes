@@ -50,68 +50,82 @@
       <section id="panel-overview" class="view-panel" role="tabpanel" aria-labelledby="tab-overview">
         <div class="pane-head">
           <h2>Theme Verification Telemetry</h2>
-          <p class="view-lead">Every packaged theme runs static, contrast, and rendered checks before publication.</p>
+          <p class="view-lead">Every packaged theme passes static, contrast, and rendered checks before publication.</p>
         </div>
-        <div class="kpi-grid">
-          <article class="kpi-card">
-            <span class="kpi-label">Active Themes</span>
-            <span class="kpi-num">4</span>
-          </article>
-          <article class="kpi-card">
-            <span class="kpi-label">Rendered Gate</span>
-            <span class="kpi-num">100%</span>
-          </article>
-          <article class="kpi-card">
-            <span class="kpi-label">Max Archive</span>
-            <span class="kpi-num">10 MiB</span>
-          </article>
-          <article class="kpi-card">
-            <span class="kpi-label">Host Scripts</span>
-            <span class="kpi-num">0</span>
-          </article>
-        </div>
-        <div class="table-region">
-          <table>
-            <thead>
-              <tr>
-                <th>Theme ID</th>
-                <th>Version</th>
-                <th>Appearance</th>
-                <th>Invariants</th>
-                <th>Primary Use</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><code>stage</code></td>
-                <td>0.2.0</td>
-                <td>Light + dark slides</td>
-                <td>Verified</td>
-                <td>16:9 Reveal.js stage presentations</td>
-              </tr>
-              <tr>
-                <td><code>briefing</code></td>
-                <td>0.5.0</td>
-                <td>Light + cobalt + spotlight</td>
-                <td>Verified</td>
-                <td>Strategy alignment and architecture briefings</td>
-              </tr>
-              <tr>
-                <td><code>workbench</code></td>
-                <td>0.3.2</td>
-                <td>Light / Dark / System</td>
-                <td>Verified</td>
-                <td>Multi-tab operations and engineering consoles</td>
-              </tr>
-              <tr>
-                <td><code>pitch</code></td>
-                <td>0.3.2</td>
-                <td>Light + terminal focal</td>
-                <td>Verified</td>
-                <td>Scroll-snap keynote pitches</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="master-detail">
+          <div class="dag-canvas">
+            <div class="kpi-grid">
+              <article class="kpi-card">
+                <span class="kpi-label">Flagship Kits</span>
+                <span class="kpi-num">4</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Rendered Gate</span>
+                <span class="kpi-num">100%</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Archive Cap</span>
+                <span class="kpi-num">10 MiB</span>
+              </article>
+              <article class="kpi-card">
+                <span class="kpi-label">Host Scripts</span>
+                <span class="kpi-num">0</span>
+              </article>
+            </div>
+            <div class="plot-card">
+              <div class="plot-head">
+                <h3>Archive Budget Utilization</h3>
+                <div class="legend-row">
+                  <span><i class="swatch cat-1"></i>Stage</span>
+                  <span><i class="swatch cat-3"></i>Briefing</span>
+                  <span><i class="swatch cat-4"></i>Workbench</span>
+                  <span><i class="swatch cat-2"></i>Pitch</span>
+                </div>
+              </div>
+              <div class="budget-rows">
+                <div class="budget-row">
+                  <span>stage.bptheme · 71.9 KB</span>
+                  <div class="bar-well"><div class="bar-fill cat-1" style="width: 72%"></div></div>
+                </div>
+                <div class="budget-row">
+                  <span>briefing.bptheme · 24.2 KB</span>
+                  <div class="bar-well"><div class="bar-fill cat-3" style="width: 28%"></div></div>
+                </div>
+                <div class="budget-row">
+                  <span>pitch.bptheme · 14.8 KB</span>
+                  <div class="bar-well"><div class="bar-fill cat-2" style="width: 18%"></div></div>
+                </div>
+                <div class="budget-row">
+                  <span>workbench.bptheme · 14.5 KB</span>
+                  <div class="bar-well"><div class="bar-fill cat-4" style="width: 17%"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <aside class="readout-pane" aria-label="Selected theme readout">
+            <div class="readout-head">
+              <span class="badge-signal">VERIFIED CONTRACT</span>
+              <h3 class="readout-title">workbench · v0.3.2</h3>
+            </div>
+            <div class="kv-stack">
+              <div class="token-box">
+                <span class="token-label">Appearance Modes</span>
+                <span class="token-value">light · dark · system</span>
+              </div>
+              <div class="token-box">
+                <span class="token-label">Archive Digest</span>
+                <span class="token-value">ffe36f0e5791...102a</span>
+              </div>
+              <div class="token-box">
+                <span class="token-label">Rendered Invariants</span>
+                <span class="token-value">body 12.5-15px · .stage-window</span>
+              </div>
+              <div class="token-box">
+                <span class="token-label">Contrast Minimum</span>
+                <span class="token-value">4.5:1 text · 3.0:1 chart marks</span>
+              </div>
+            </div>
+          </aside>
         </div>
       </section>
 

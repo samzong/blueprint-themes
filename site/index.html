@@ -3,273 +3,218 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
-  <title>Blueprint Themes — Portable .bptheme Catalog</title>
+  <title>Blueprint Themes</title>
+  <meta name="description" content="Preview and install portable .bptheme visual systems for Blueprint.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/favicon.png">
   <link rel="alternate" type="text/markdown" title="LLMs Summary" href="./llms.txt">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="./assets/custom.css">
   <script src="./assets/showcase.js" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-bar">
-      <div class="brand-lockup">
-        <a class="brand-name" href="./">Blueprint Themes</a>
-        <span class="brand-meta">4 Flagship Kits · .bptheme</span>
-      </div>
-      <nav class="header-links" aria-label="Catalog links">
-        <a href="./index.json">index.json</a>
-        <a href="./llms.txt">llms.txt</a>
-        <a href="https://github.com/samzong/blueprint-themes" rel="noopener noreferrer">GitHub</a>
+      <a class="brand" href="./" aria-label="Blueprint Themes home">
+        <svg class="brand-logo" viewBox="0 0 64 64" width="28" height="28" role="img" aria-label="Blueprint logo">
+          <rect width="64" height="64" rx="14" fill="#0033ff"/>
+          <rect x="14" y="13" width="9" height="38" rx="2.5" fill="#ffffff"/>
+          <rect x="29.25" y="15.25" width="15.5" height="12.5" rx="3.25" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+          <rect x="27" y="34" width="23" height="17" rx="5" fill="#ffffff"/>
+        </svg>
+        <span class="brand-title">Blueprint Themes</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="https://github.com/samzong/blueprint-themes/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Submit a Theme</a>
+        <a class="github-link" href="https://github.com/samzong/blueprint-themes" target="_blank" rel="noopener noreferrer" aria-label="Blueprint Themes on GitHub">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
       </nav>
     </div>
   </header>
 
   <main class="shell">
-    <section class="intro" aria-labelledby="catalog-title">
-      <h1 id="catalog-title">Install verified Blueprint Themes from one URL</h1>
-      <p class="lede">Each Theme bundles design guidance, palette tokens, layered CSS, and browser runtime scripts in a deterministic <code>.bptheme</code> archive. Blueprint verifies every archive in memory before writing local files.</p>
+    <section class="hero" aria-labelledby="hero-heading">
+      <h1 id="hero-heading">Themes for Blueprint</h1>
+      <p class="hero-sub">Preview and install portable <code>.bptheme</code> visual systems from one URL.</p>
 
-      <div class="control-strip" role="region" aria-label="Install command options">
-        <div class="control-group">
-          <span class="control-label" id="scope-label">Install scope</span>
-          <div class="segmented" role="group" aria-labelledby="scope-label">
-            <button type="button" class="seg-btn is-active" data-scope="user" aria-pressed="true">User library</button>
-            <button type="button" class="seg-btn" data-scope="project" aria-pressed="false">Project (--project)</button>
+      <div class="quickstart-grid" aria-label="Quick start commands">
+        <div class="qs-card">
+          <div class="qs-head">
+            <span class="qs-label">1. Install Blueprint CLI</span>
+          </div>
+          <div class="qs-cmd">
+            <code title="brew tap samzong/tap &amp;&amp; brew trust samzong/tap &amp;&amp; brew install blueprint">brew tap samzong/tap &amp;&amp; brew trust samzong/tap &amp;&amp; brew install blueprint</code>
+            <button type="button" class="mini-copy" data-static-copy="brew tap samzong/tap &amp;&amp; brew trust samzong/tap &amp;&amp; brew install blueprint" aria-label="Copy Blueprint CLI install command">Copy</button>
           </div>
         </div>
-        <div class="control-group">
-          <span class="control-label" id="source-label">Package host</span>
-          <div class="segmented" role="group" aria-labelledby="source-label">
-            <button type="button" class="seg-btn is-active" data-source="github" aria-pressed="true">GitHub Raw HTTPS</button>
-            <button type="button" class="seg-btn" data-source="origin" aria-pressed="false">This host</button>
+        <div class="qs-card">
+          <div class="qs-head">
+            <span class="qs-label">2. Install &amp; use a Theme</span>
           </div>
-        </div>
-        <div class="control-group">
-          <span class="control-label" id="version-label">Package URL</span>
-          <div class="segmented" role="group" aria-labelledby="version-label">
-            <button type="button" class="seg-btn is-active" data-pin="latest" aria-pressed="true">Latest alias</button>
-            <button type="button" class="seg-btn" data-pin="versioned" aria-pressed="false">Pinned version</button>
+          <div class="qs-cmd">
+            <code title="bp theme install &lt;url.bptheme&gt; &amp;&amp; bp init my-site --theme &lt;id&gt;">bp theme install &lt;url.bptheme&gt; &amp;&amp; bp init my-site --theme &lt;id&gt;</code>
+            <button type="button" class="mini-copy" data-static-copy="bp theme install <url.bptheme> && bp init my-site --theme <id>" aria-label="Copy Theme install example">Copy</button>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="catalog-grid" aria-label="Flagship Themes">
-      <article class="theme-card" data-theme-id="stage" data-version="0.2.0" data-stable-path="./themes/stage.bptheme" data-versioned-path="./themes/stage-0.2.0.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme" data-raw-versioned="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage-0.2.0.bptheme" data-demo-url="./demos/stage/" data-demo-title="Stage v0.2.0 — Live Demo">
-        <div class="preview-frame">
-          <button type="button" class="preview-trigger" data-open-demo aria-label="Open live demo for Stage theme">
-            <img src="./assets/previews/stage.webp" alt="Preview of Stage 16:9 Reveal.js dark cover slide" width="1280" height="720">
-            <span class="preview-hint">Open live demo</span>
-          </button>
+    <section class="directory" aria-label="Theme directory">
+      <div class="toolbar">
+        <div class="filter-bar" role="group" aria-label="Filter by category">
+          <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-pill" data-category="Presentation" aria-pressed="false">Presentation</button>
+          <button type="button" class="filter-pill" data-category="Briefing" aria-pressed="false">Briefing</button>
+          <button type="button" class="filter-pill" data-category="Console" aria-pressed="false">Console</button>
+          <button type="button" class="filter-pill" data-category="Pitch" aria-pressed="false">Pitch</button>
         </div>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="card-title-row">
-              <h2>stage</h2>
-              <span class="version-pill">v0.2.0</span>
-            </div>
-            <div class="meta-pills">
-              <span>light + dark slides</span>
-              <span>71.9 KB</span>
-            </div>
-          </div>
-          <p class="card-desc">Self-contained 16:9 Reveal.js presentation deck authored directly in <code>index.html</code>, with offline Speaker View (<code>S</code>), <code>?print-pdf</code> output, and 1920x1080 rendered checks.</p>
-          <ul class="tag-list" aria-label="Stage capabilities">
-            <li>Reveal.js 16:9</li>
-            <li>Speaker View (S)</li>
-            <li>Rendered invariants</li>
-          </ul>
-          <div class="install-box">
-            <code class="install-cmd" data-cmd>blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme</code>
-            <button type="button" class="copy-btn" data-copy>Copy</button>
-          </div>
-          <div class="card-footer">
-            <div class="card-actions">
-              <button type="button" class="action-link" data-open-demo>Live demo</button>
-              <a class="action-link" href="./demos/stage/" target="_blank" rel="noopener noreferrer">Open standalone</a>
-              <a class="action-link" href="./themes/stage.bptheme" download="stage.bptheme">Download .bptheme</a>
-            </div>
-            <details class="digest-details">
-              <summary>SHA-256 <code>e52411b48c9c</code></summary>
-              <code class="digest-full">e52411b48c9cb0809a1ac7a78504d7bfcb4742ab2d384028bb7796bd823b146c</code>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <article class="theme-card" data-theme-id="briefing" data-version="0.5.0" data-stable-path="./themes/briefing.bptheme" data-versioned-path="./themes/briefing-0.5.0.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme" data-raw-versioned="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing-0.5.0.bptheme" data-demo-url="./demos/briefing/" data-demo-title="Briefing v0.5.0 — Live Demo">
-        <div class="preview-frame">
-          <button type="button" class="preview-trigger" data-open-demo aria-label="Open live demo for Briefing theme">
-            <img src="./assets/previews/briefing.webp" alt="Preview of Briefing cobalt cover chapter" width="1280" height="720">
-            <span class="preview-hint">Open live demo</span>
-          </button>
-        </div>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="card-title-row">
-              <h2>briefing</h2>
-              <span class="version-pill">v0.5.0</span>
-            </div>
-            <div class="meta-pills">
-              <span>light + spotlight</span>
-              <span>24.2 KB</span>
-            </div>
-          </div>
-          <p class="card-desc">Multi-chapter strategy and architecture briefings with cobalt covers, analytical grids, RACI matrices, keyboard paging, and interactive SVG Copy for AI and PNG export actions.</p>
-          <ul class="tag-list" aria-label="Briefing capabilities">
-            <li>Chapter paging rail</li>
-            <li>Interactive SVG export</li>
-            <li>Rendered invariants</li>
-          </ul>
-          <div class="install-box">
-            <code class="install-cmd" data-cmd>blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme</code>
-            <button type="button" class="copy-btn" data-copy>Copy</button>
-          </div>
-          <div class="card-footer">
-            <div class="card-actions">
-              <button type="button" class="action-link" data-open-demo>Live demo</button>
-              <a class="action-link" href="./demos/briefing/" target="_blank" rel="noopener noreferrer">Open standalone</a>
-              <a class="action-link" href="./themes/briefing.bptheme" download="briefing.bptheme">Download .bptheme</a>
-            </div>
-            <details class="digest-details">
-              <summary>SHA-256 <code>6b6e4c93267d</code></summary>
-              <code class="digest-full">6b6e4c93267da2f9f6c6232ce8ec245294a1f8ce43baa98ef8f5ff0152d338c3</code>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <article class="theme-card" data-theme-id="workbench" data-version="0.3.2" data-stable-path="./themes/workbench.bptheme" data-versioned-path="./themes/workbench-0.3.2.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme" data-raw-versioned="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench-0.3.2.bptheme" data-demo-url="./demos/workbench/" data-demo-title="Workbench v0.3.2 — Live Demo">
-        <div class="preview-frame">
-          <button type="button" class="preview-trigger" data-open-demo aria-label="Open live demo for Workbench theme">
-            <img src="./assets/previews/workbench.webp" alt="Preview of Workbench multi-tab engineering console" width="1280" height="720">
-            <span class="preview-hint">Open live demo</span>
-          </button>
-        </div>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="card-title-row">
-              <h2>workbench</h2>
-              <span class="version-pill">v0.3.2</span>
-            </div>
-            <div class="meta-pills">
-              <span>light + dark</span>
-              <span>14.5 KB</span>
-            </div>
-          </div>
-          <p class="card-desc">High-density multi-tab engineering and operations console with light, dark, and system modes, keyboard tab switching, range simulators, and keep/drop review sheets.</p>
-          <ul class="tag-list" aria-label="Workbench capabilities">
-            <li>Light + Dark modes</li>
-            <li>Keyboard tabs (1-9)</li>
-            <li>Keep / drop review</li>
-          </ul>
-          <div class="install-box">
-            <code class="install-cmd" data-cmd>blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme</code>
-            <button type="button" class="copy-btn" data-copy>Copy</button>
-          </div>
-          <div class="card-footer">
-            <div class="card-actions">
-              <button type="button" class="action-link" data-open-demo>Live demo</button>
-              <a class="action-link" href="./demos/workbench/" target="_blank" rel="noopener noreferrer">Open standalone</a>
-              <a class="action-link" href="./themes/workbench.bptheme" download="workbench.bptheme">Download .bptheme</a>
-            </div>
-            <details class="digest-details">
-              <summary>SHA-256 <code>ffe36f0e5791</code></summary>
-              <code class="digest-full">ffe36f0e5791f8415b129746311dfbbf2ece9c34e637aa4a63c2870aebd3102a</code>
-            </details>
-          </div>
-        </div>
-      </article>
-
-      <article class="theme-card" data-theme-id="pitch" data-version="0.3.2" data-stable-path="./themes/pitch.bptheme" data-versioned-path="./themes/pitch-0.3.2.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme" data-raw-versioned="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch-0.3.2.bptheme" data-demo-url="./demos/pitch/" data-demo-title="Pitch v0.3.2 — Live Demo">
-        <div class="preview-frame">
-          <button type="button" class="preview-trigger" data-open-demo aria-label="Open live demo for Pitch theme">
-            <img src="./assets/previews/pitch.webp" alt="Preview of Pitch scroll-snap keynote hero chapter" width="1280" height="720">
-            <span class="preview-hint">Open live demo</span>
-          </button>
-        </div>
-        <div class="card-body">
-          <div class="card-head">
-            <div class="card-title-row">
-              <h2>pitch</h2>
-              <span class="version-pill">v0.3.2</span>
-            </div>
-            <div class="meta-pills">
-              <span>light</span>
-              <span>14.8 KB</span>
-            </div>
-          </div>
-          <p class="card-desc">Keynote scroll-snap pitch pages with a single-row frosted top bar, magnetic scale rail, timed autoplay bar, dark terminal focal blocks, and mobile playback controls.</p>
-          <ul class="tag-list" aria-label="Pitch capabilities">
-            <li>Scroll-snap rail</li>
-            <li>Terminal proof blocks</li>
-            <li>Rendered invariants</li>
-          </ul>
-          <div class="install-box">
-            <code class="install-cmd" data-cmd>blueprint theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme</code>
-            <button type="button" class="copy-btn" data-copy>Copy</button>
-          </div>
-          <div class="card-footer">
-            <div class="card-actions">
-              <button type="button" class="action-link" data-open-demo>Live demo</button>
-              <a class="action-link" href="./demos/pitch/" target="_blank" rel="noopener noreferrer">Open standalone</a>
-              <a class="action-link" href="./themes/pitch.bptheme" download="pitch.bptheme">Download .bptheme</a>
-            </div>
-            <details class="digest-details">
-              <summary>SHA-256 <code>6c83f3184623</code></summary>
-              <code class="digest-full">6c83f3184623798f082dc024b7a23f207790de0efaa81eac7bc003b2951ce8f8</code>
-            </details>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <section class="workflow-band" aria-labelledby="workflow-title">
-      <h2 id="workflow-title">Theme lifecycle in Blueprint</h2>
-      <div class="workflow-grid">
-        <div class="workflow-step">
-          <span class="step-idx">01</span>
-          <h3>Install from URL</h3>
-          <p>Download and verify the <code>.bptheme</code> archive directly into your user directory or <code>.blueprint/themes/</code>.</p>
-          <code>blueprint theme install &lt;url.bptheme&gt;</code>
-        </div>
-        <div class="workflow-step">
-          <span class="step-idx">02</span>
-          <h3>Initialize Artifact</h3>
-          <p>Scaffold an HTML Artifact wired to <code>assets/theme/</code> while keeping overrides in unlayered <code>assets/custom.css</code>.</p>
-          <code>blueprint init ./deck --theme stage</code>
-        </div>
-        <div class="workflow-step">
-          <span class="step-idx">03</span>
-          <h3>Sync Updates</h3>
-          <p>Install a newer version with <code>--force</code>, then sync managed theme assets without changing <code>index.html</code>.</p>
-          <code>blueprint theme sync ./deck</code>
+        <div class="search-wrap">
+          <label class="sr-only" for="theme-search">Search themes</label>
+          <input id="theme-search" class="search-input" type="search" placeholder="Search themes..." autocomplete="off">
         </div>
       </div>
+
+      <div id="theme-grid" class="theme-grid">
+        <article class="theme-card" data-theme-id="stage" data-category="Presentation" data-search="stage stage presentation 16:9 reveal.js slide deck with offline speaker view (s) and pdf export. samzong" data-stable-path="./themes/stage.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme" data-demo-url="./demos/stage/" data-demo-title="Stage · v0.2.0">
+          <button type="button" class="card-media" data-open-demo aria-label="Open live preview for Stage">
+            <img src="./assets/previews/stage.webp" width="1280" height="800" alt="Stage theme preview" loading="lazy">
+          <span class="media-pill">Live preview</span></button>
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h2>Stage</h2>
+                <span class="cat-badge">Presentation</span>
+              </div>
+              <span class="ver-label">v0.2.0</span>
+            </div>
+            <p class="card-summary">16:9 Reveal.js slide deck with offline Speaker View (S) and PDF export.</p>
+            <div class="card-actions">
+              <div class="cmd-bar">
+                <code class="cmd-text" data-cmd-display title="bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/stage.bptheme">bp theme install .../stage.bptheme</code>
+                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for Stage">Copy</button>
+              </div>
+              <button type="button" class="preview-btn" data-open-demo>Preview</button>
+            </div>
+          </div>
+        </article>
+        <article class="theme-card" data-theme-id="briefing" data-category="Briefing" data-search="briefing briefing briefing multi-chapter strategy and architecture briefing with interactive svg export. samzong" data-stable-path="./themes/briefing.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme" data-demo-url="./demos/briefing/" data-demo-title="Briefing · v0.5.0">
+          <button type="button" class="card-media" data-open-demo aria-label="Open live preview for Briefing">
+            <img src="./assets/previews/briefing.webp" width="1280" height="800" alt="Briefing theme preview" loading="lazy">
+          <span class="media-pill">Live preview</span></button>
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h2>Briefing</h2>
+                <span class="cat-badge">Briefing</span>
+              </div>
+              <span class="ver-label">v0.5.0</span>
+            </div>
+            <p class="card-summary">Multi-chapter strategy and architecture briefing with interactive SVG export.</p>
+            <div class="card-actions">
+              <div class="cmd-bar">
+                <code class="cmd-text" data-cmd-display title="bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/briefing.bptheme">bp theme install .../briefing.bptheme</code>
+                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for Briefing">Copy</button>
+              </div>
+              <button type="button" class="preview-btn" data-open-demo>Preview</button>
+            </div>
+          </div>
+        </article>
+        <article class="theme-card" data-theme-id="workbench" data-category="Console" data-search="workbench workbench console light and dark multi-tab engineering console with simulators and review sheets. samzong" data-stable-path="./themes/workbench.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme" data-demo-url="./demos/workbench/" data-demo-title="Workbench · v0.3.2">
+          <button type="button" class="card-media" data-open-demo aria-label="Open live preview for Workbench">
+            <img src="./assets/previews/workbench.webp" width="1280" height="800" alt="Workbench theme preview" loading="lazy">
+          <span class="media-pill">Live preview</span></button>
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h2>Workbench</h2>
+                <span class="cat-badge">Console</span>
+              </div>
+              <span class="ver-label">v0.3.2</span>
+            </div>
+            <p class="card-summary">Light and dark multi-tab engineering console with simulators and review sheets.</p>
+            <div class="card-actions">
+              <div class="cmd-bar">
+                <code class="cmd-text" data-cmd-display title="bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/workbench.bptheme">bp theme install .../workbench.bptheme</code>
+                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for Workbench">Copy</button>
+              </div>
+              <button type="button" class="preview-btn" data-open-demo>Preview</button>
+            </div>
+          </div>
+        </article>
+        <article class="theme-card" data-theme-id="pitch" data-category="Pitch" data-search="pitch pitch pitch scroll-snap keynote launch page with magnetic rail and terminal proof blocks. samzong" data-stable-path="./themes/pitch.bptheme" data-raw-stable="https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme" data-demo-url="./demos/pitch/" data-demo-title="Pitch · v0.3.2">
+          <button type="button" class="card-media" data-open-demo aria-label="Open live preview for Pitch">
+            <img src="./assets/previews/pitch.webp" width="1280" height="800" alt="Pitch theme preview" loading="lazy">
+          <span class="media-pill">Live preview</span></button>
+          <div class="card-body">
+            <div class="card-head">
+              <div class="card-title-group">
+                <h2>Pitch</h2>
+                <span class="cat-badge">Pitch</span>
+              </div>
+              <span class="ver-label">v0.3.2</span>
+            </div>
+            <p class="card-summary">Scroll-snap keynote launch page with magnetic rail and terminal proof blocks.</p>
+            <div class="card-actions">
+              <div class="cmd-bar">
+                <code class="cmd-text" data-cmd-display title="bp theme install https://raw.githubusercontent.com/samzong/blueprint-themes/main/site/themes/pitch.bptheme">bp theme install .../pitch.bptheme</code>
+                <button type="button" class="copy-btn" data-copy-btn aria-label="Copy install command for Pitch">Copy</button>
+              </div>
+              <button type="button" class="preview-btn" data-open-demo>Preview</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p id="empty-state" class="empty-state" hidden>No matching themes found.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="shell footer-bar">
-      <span>MIT License · Maintained in <a href="https://github.com/samzong/blueprint-themes" rel="noopener noreferrer">samzong/blueprint-themes</a></span>
-      <span>Machine catalog: <a href="./index.json">index.json</a> · <a href="./llms.txt">llms.txt</a></span>
+      <div class="footer-brand">
+        <svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0033ff"/>
+          <rect x="14" y="13" width="9" height="38" rx="2.5" fill="#ffffff"/>
+          <rect x="29.25" y="15.25" width="15.5" height="12.5" rx="3.25" fill="none" stroke="#ffffff" stroke-width="4.5"/>
+          <rect x="27" y="34" width="23" height="17" rx="5" fill="#ffffff"/>
+        </svg>
+        <span>Blueprint Themes</span>
+      </div>
+      <div class="footer-actions">
+        <a href="https://github.com/samzong/blueprint-themes/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contribute</a>
+        <a class="footer-gh" href="https://github.com/samzong/blueprint-themes" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+          </svg>
+          <span>samzong/blueprint-themes</span>
+        </a>
+      </div>
     </div>
   </footer>
 
   <dialog id="demo-modal" class="demo-modal" aria-labelledby="demo-modal-title">
     <div class="modal-chrome">
-      <strong id="demo-modal-title">Live Demo</strong>
+      <div class="modal-title-group">
+        <strong id="demo-modal-title">Theme Preview</strong>
+      </div>
       <div class="modal-controls">
-        <div class="segmented" role="group" aria-label="Preview viewport">
-          <button type="button" class="seg-btn is-active" data-viewport="desktop" aria-pressed="true">Desktop</button>
-          <button type="button" class="seg-btn" data-viewport="mobile" aria-pressed="false">Mobile (375px)</button>
+        <div class="vp-group" role="group" aria-label="Preview viewport">
+          <button type="button" class="vp-btn is-active" data-viewport="desktop" aria-pressed="true">Desktop</button>
+          <button type="button" class="vp-btn" data-viewport="mobile" aria-pressed="false">Mobile</button>
         </div>
-        <a id="demo-standalone-link" class="chrome-link" href="./" target="_blank" rel="noopener noreferrer">Open standalone</a>
-        <button type="button" id="demo-close-btn" class="chrome-close" aria-label="Close live demo">Close</button>
+        <a id="demo-dl-link" class="modal-link" href="./" download>Download .bptheme</a>
+        <a id="demo-standalone-link" class="modal-link" href="./" target="_blank" rel="noopener noreferrer">New tab ↗</a>
+        <button type="button" id="demo-close-btn" class="modal-close" aria-label="Close preview">Close</button>
       </div>
     </div>
     <div class="modal-stage" data-viewport="desktop">
-      <iframe id="demo-iframe" title="Interactive Theme live demo" src="about:blank"></iframe>
+      <iframe id="demo-iframe" title="Theme live preview" src="about:blank"></iframe>
     </div>
   </dialog>
 

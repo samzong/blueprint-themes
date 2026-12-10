@@ -1,0 +1,8 @@
+{
+  "id": "stage",
+  "title": "Stage",
+  "category": "Presentation",
+  "summary": "16:9 Reveal.js slide deck with offline Speaker View (S) and PDF export.",
+  "author": "samzong",
+  "demo": "./demos/stage/"
+}
