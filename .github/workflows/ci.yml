@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 env:
-  BLUEPRINT_COMMIT: 604dff2c036aa85e1d30874872422124eefa23b2
+  BLUEPRINT_COMMIT: 8a7a46dda5d3fe81256d0b5fdfaa787ef40d5fed
 
 jobs:
   verify:
