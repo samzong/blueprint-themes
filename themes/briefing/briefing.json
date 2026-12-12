@@ -2,7 +2,7 @@
   "id": "briefing",
   "title": "Briefing",
   "category": "reports",
-  "summary": "Multi-chapter strategy and architecture briefing with interactive SVG export.",
+  "summary": "Multi-chapter strategy and architecture briefing with interactive SVG and PDF export.",
   "author": "samzong",
   "demo": "./demos/briefing/"
 }

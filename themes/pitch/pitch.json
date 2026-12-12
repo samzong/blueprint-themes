@@ -2,7 +2,7 @@
   "id": "pitch",
   "title": "Pitch",
   "category": "landing",
-  "summary": "Scroll-snap keynote launch page with magnetic rail and terminal proof blocks.",
+  "summary": "Scroll-snap keynote launch page with magnetic rail, terminal proof, and PDF export.",
   "author": "samzong",
   "demo": "./demos/pitch/"
 }
