@@ -1,6 +1,6 @@
 # Briefing Theme Demo — Blueprint
 
-BLUEPRINT BRIEFING / THEME SPECIMEN · v0.5.0
+BLUEPRINT BRIEFING / THEME SPECIMEN · v0.8.0
 
 # Operating Boundaries for Portable Design Systems
 
